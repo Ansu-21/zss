@@ -39,9 +39,9 @@ export default function Mascot({ mood = "happy", size = 48 }: { mood?: Mood; siz
         </g>
         {mood === "celebrate" && (
           <>
-            <circle cx="12" cy="20" r="1.6" fill="#7C6CF0" style={{ animation: "confetti 1s ease-out infinite" }} />
-            <circle cx="52" cy="18" r="1.6" fill="#16A974" style={{ animation: "confetti 1.1s ease-out infinite" }} />
-            <circle cx="48" cy="34" r="1.4" fill="#FF7A59" style={{ animation: "confetti .9s ease-out infinite" }} />
+            <circle cx="12" cy="20" r="1.6" fill="#6E56CF" style={{ animation: "confetti 1s ease-out infinite" }} />
+            <circle cx="52" cy="18" r="1.6" fill="#148A5E" style={{ animation: "confetti 1.1s ease-out infinite" }} />
+            <circle cx="48" cy="34" r="1.4" fill="#B45309" style={{ animation: "confetti .9s ease-out infinite" }} />
           </>
         )}
       </svg>

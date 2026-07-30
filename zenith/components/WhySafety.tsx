@@ -18,9 +18,9 @@ type Path = {
 };
 
 const paths: Path[] = [
-  { course: "Diploma in Fire & Safety", slug: "diploma-fire-safety", color: "#FF7A59", becomes: ["Fire Safety Officer", "Fire Supervisor", "Fire Safety Manager"], ceiling: "Chief Fire Officer" },
-  { course: "Diploma in Industrial Safety", slug: "diploma-industrial-safety", color: "#4F8FF0", becomes: ["Safety Steward", "Plant Safety Officer", "HSE Engineer"], ceiling: "Head of EHS" },
-  { course: "IOSH / NEBOSH path", slug: "iosh-managing-safely", color: "#7C6CF0", becomes: ["Site HSE Officer", "HSE Supervisor", "HSE Lead"], ceiling: "Regional HSE Manager" },
+  { course: "Diploma in Fire & Safety", slug: "diploma-fire-safety", color: "#B45309", becomes: ["Fire Safety Officer", "Fire Supervisor", "Fire Safety Manager"], ceiling: "Chief Fire Officer" },
+  { course: "Diploma in Industrial Safety", slug: "diploma-industrial-safety", color: "#3E63DD", becomes: ["Safety Steward", "Plant Safety Officer", "HSE Engineer"], ceiling: "Head of EHS" },
+  { course: "IOSH / NEBOSH path", slug: "iosh-managing-safely", color: "#6E56CF", becomes: ["Site HSE Officer", "HSE Supervisor", "HSE Lead"], ceiling: "Regional HSE Manager" },
 ];
 
 export default function WhySafety() {

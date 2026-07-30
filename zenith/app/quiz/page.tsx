@@ -14,10 +14,10 @@ const questions: Q[] = [
 ];
 
 const prizes = [
-  { label: "20% OFF", weight: 30, color: "#7C6CF0" },
-  { label: "Free study kit", weight: 25, color: "#4F8FF0" },
-  { label: "10% OFF", weight: 30, color: "#FF7A59" },
-  { label: "Free 1:1 counselling", weight: 15, color: "#16A974" },
+  { label: "20% OFF", weight: 30, color: "#6E56CF" },
+  { label: "Free study kit", weight: 25, color: "#3E63DD" },
+  { label: "10% OFF", weight: 30, color: "#B45309" },
+  { label: "Free 1:1 counselling", weight: 15, color: "#148A5E" },
 ];
 
 function makeCoupon(name: string) {

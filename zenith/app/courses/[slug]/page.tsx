@@ -80,7 +80,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <div className="mt-3 flex items-center gap-3">
             <div className="flex" aria-label="Rated 4.9 out of 5">
               {[0, 1, 2, 3, 4].map((s) => (
-                <svg key={s} width="18" height="18" viewBox="0 0 24 24" fill={s < 5 ? "#F5A524" : "none"} stroke="#F5A524" strokeWidth="1.5">
+                <svg key={s} width="18" height="18" viewBox="0 0 24 24" fill={s < 5 ? "#C9A227" : "none"} stroke="#C9A227" strokeWidth="1.5">
                   <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21l1.4-6.8L2.2 9.5l6.9-.8L12 2z" />
                 </svg>
               ))}

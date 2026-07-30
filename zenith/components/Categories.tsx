@@ -40,7 +40,7 @@ const cats = [
     title: "International Certification",
     desc: "UK certifications — general certificate and diploma routes.",
     count: "2 Courses",
-    tint: "#F5A524",
+    tint: "#C9A227",
     soft: "rgba(245,165,36,0.14)",
     href: "/courses",
     icon: (

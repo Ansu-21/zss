@@ -131,7 +131,7 @@ export default function PlanTools() {
           <div className="rounded-2xl p-5" style={{ background: "var(--color-violet-soft)" }} aria-live="polite">
             <div className="flex items-start gap-3">
               <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-[13px] text-white" style={{ background: "var(--color-emerald)" }}>✓</span>
-              <p className="text-[15px] leading-relaxed" style={{ color: "var(--color-ink)" }}>{rec.verdict}</p>
+              <p className="text-[15px] leading-relaxed" style={{ color: "var(--text)" }}>{rec.verdict}</p>
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {rec.slugs.map(getCourse).map(
@@ -179,7 +179,7 @@ export default function PlanTools() {
               <div className="mt-1.5 text-[12px] text-3">months</div>
             </div>
           </div>
-          <div className="flex flex-col justify-between rounded-2xl p-6 text-white" style={{ background: "linear-gradient(135deg, var(--color-sky), var(--color-violet))" }}>
+          <div className="flex flex-col justify-between rounded-2xl p-6 text-white" style={{ background: "linear-gradient(135deg, #3E63DD, #6E56CF)" }}>
             <div>
               <div className="mono text-[11px] tracking-[0.14em] text-white/75">YOUR MONTHLY PLAN</div>
               <div className="display mt-2 text-[clamp(34px,4vw,46px)] font-bold leading-none" aria-live="polite">
@@ -192,7 +192,7 @@ export default function PlanTools() {
             <a
               href={`https://wa.me/919585252099?text=${waText}`}
               className="mt-6 rounded-full bg-white px-6 py-3 text-center text-[14.5px] font-semibold transition-transform hover:-translate-y-px"
-              style={{ color: "var(--color-violet)" }}
+              style={{ color: "#6E56CF" }}
             >
               Confirm exact fee on WhatsApp →
             </a>

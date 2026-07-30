@@ -2,22 +2,26 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* trust-anchored sky-blue + aspirational violet + warm CTA */
-  --color-sky: #4F8FF0;        /* primary trust blue */
-  --color-sky-soft: #DCEAFB;   /* soft blue surface */
-  --color-violet: #7C6CF0;     /* aspirational accent */
-  --color-violet-soft: #ECE9FE;
-  --color-coral: #FF7A59;      /* warm CTA, draws the eye */
-  --color-emerald: #16A974;    /* growth/salary only */
+  /* "Sapphire & Bronze-Gold" — deep sapphire for trust, iris for
+     aspiration, bronze-gold for the money moments. Navy + gold is the
+     oldest prestige pairing in education; the neutrals stay quiet so
+     the accents feel deliberate, never decorative. */
+  --color-sky: #3E63DD;        /* sapphire — primary trust accent */
+  --color-sky-soft: #E1E9FC;
+  --color-violet: #6E56CF;     /* iris — aspirational accent */
+  --color-violet-soft: #ECEAFB;
+  --color-coral: #B45309;      /* bronze-gold CTA (AA with white text) */
+  --color-gold: #C9A227;       /* metallic gold — ratings, badges, shine */
+  --color-emerald: #148A5E;    /* growth/salary only */
 
   /* light theme neutrals */
-  --color-porcelain: #FBFCFE;  /* page bg */
+  --color-porcelain: #F8F9FB;  /* page bg */
   --color-surface: #FFFFFF;    /* cards */
-  --color-mist: #F1F5FB;       /* alt section bg */
-  --color-ink: #16203A;        /* deep ink-blue text */
-  --color-ink2: #44506B;
-  --color-ink3: #8A95AC;
-  --color-line: #E6ECF5;
+  --color-mist: #F0F2F6;       /* alt section bg */
+  --color-ink: #0E1526;        /* deep ink text */
+  --color-ink2: #465066;
+  --color-ink3: #7C8598;
+  --color-line: #E3E7EF;
 
   --font-sans: var(--font-sans-i), system-ui, sans-serif;
   --font-display: var(--font-display-i), Georgia, serif;
@@ -26,30 +30,39 @@
 
 /* ---- THEME TOKENS via CSS vars so dark mode swaps cleanly ---- */
 :root {
-  --bg: #FBFCFE;
-  --bg-alt: #F1F5FB;
+  --bg: #F8F9FB;
+  --bg-alt: #F0F2F6;
   --card: #FFFFFF;
-  --card-alt: #F7FAFE;
-  --text: #16203A;
-  --text-2: #44506B;
-  --text-3: #8A95AC;
-  --border: #E6ECF5;
-  --hero-grad-1: #EAF2FE;
-  --hero-grad-2: #F3EEFE;
-  --hero-grad-3: #FBFCFE;
+  --card-alt: #F6F8FB;
+  --text: #0E1526;
+  --text-2: #465066;
+  --text-3: #7C8598;
+  --border: #E3E7EF;
+  --hero-grad-1: #E7EDFB;
+  --hero-grad-2: #ECE9F9;
+  --hero-grad-3: #F8F9FB;
 }
 .dark {
-  --bg: #0E1422;
-  --bg-alt: #131B2E;
-  --card: #18223A;
-  --card-alt: #1C2742;
-  --text: #EDF1F8;
-  --text-2: #AEB8CC;
-  --text-3: #6E7A93;
-  --border: #25304B;
-  --hero-grad-1: #16213C;
-  --hero-grad-2: #1B1A38;
-  --hero-grad-3: #0E1422;
+  --bg: #0A0D16;
+  --bg-alt: #0F1420;
+  --card: #141A2A;
+  --card-alt: #182032;
+  --text: #F1F3F8;
+  --text-2: #A6AEC1;
+  --text-3: #6B7488;
+  --border: #222A3C;
+  --hero-grad-1: #131B31;
+  --hero-grad-2: #191734;
+  --hero-grad-3: #0A0D16;
+
+  /* accents lift slightly on dark so labels stay legible,
+     and the soft surfaces become deep tints instead of pastels */
+  --color-sky: #7E97EA;
+  --color-sky-soft: #1B2745;
+  --color-violet: #9587DE;
+  --color-violet-soft: #241F44;
+  --color-gold: #D9B44A;
+  --color-emerald: #2BB183;
 }
 
 * { box-sizing: border-box; }
@@ -96,9 +109,9 @@ body {
 .photo {
   position: relative;
   background:
-    radial-gradient(120% 90% at 75% 10%, rgba(124,108,240,0.28), transparent 55%),
-    radial-gradient(90% 90% at 15% 95%, rgba(79,143,240,0.30), transparent 60%),
-    linear-gradient(160deg, #6E8FF2 0%, #7C6CF0 55%, #5566D8 100%);
+    radial-gradient(120% 90% at 75% 10%, rgba(110,86,207,0.30), transparent 55%),
+    radial-gradient(90% 90% at 15% 95%, rgba(62,99,221,0.32), transparent 60%),
+    linear-gradient(160deg, #5B76E0 0%, #6E56CF 55%, #4353C4 100%);
   overflow: hidden;
 }
 .photo::after{

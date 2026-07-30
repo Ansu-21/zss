@@ -7,7 +7,7 @@ function Stars() {
   return (
     <div className="flex gap-0.5">
       {[0, 1, 2, 3, 4].map((s) => (
-        <svg key={s} width="16" height="16" viewBox="0 0 24 24" fill="#F5A524">
+        <svg key={s} width="16" height="16" viewBox="0 0 24 24" fill="#C9A227">
           <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21l1.4-6.8L2.2 9.5l6.9-.8L12 2z" />
         </svg>
       ))}

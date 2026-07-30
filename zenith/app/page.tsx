@@ -87,7 +87,7 @@ export default function Home() {
                 Forty ways in. One of them is yours.
               </h2>
             </div>
-            <Link href="/courses" className="rounded-full px-6 py-3 text-[14.5px] font-semibold text-white transition-transform hover:-translate-y-px" style={{ background: "var(--color-sky)" }}>
+            <Link href="/courses" className="rounded-full px-6 py-3 text-[14.5px] font-semibold text-white transition-transform hover:-translate-y-px" style={{ background: "#3E63DD" }}>
               See all 40 courses
             </Link>
           </div>

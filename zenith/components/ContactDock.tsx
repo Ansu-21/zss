@@ -85,7 +85,7 @@ export default function ContactDock() {
       >
         <div className="flex h-[520px] max-h-[calc(100vh-7rem)] flex-col overflow-hidden rounded-[24px] border bd shadow-[0_30px_80px_-24px_rgba(20,30,60,0.45)]" style={{ background: "var(--card)" }}>
           {/* header */}
-          <div className="flex items-center gap-3 px-5 py-4 text-white" style={{ background: "linear-gradient(135deg, var(--color-sky), var(--color-violet))" }}>
+          <div className="flex items-center gap-3 px-5 py-4 text-white" style={{ background: "linear-gradient(135deg, #3E63DD, #6E56CF)" }}>
             <div className="grid h-11 w-11 place-items-center rounded-full bg-white/20">
               <Mascot mood={mood} size={34} />
             </div>
@@ -104,7 +104,7 @@ export default function ContactDock() {
                 <div
                   className="max-w-[78%] rounded-2xl px-3.5 py-2.5 text-[14px] leading-snug"
                   style={m.from === "user"
-                    ? { background: "var(--color-violet)", color: "#fff", borderBottomRightRadius: 4 }
+                    ? { background: "#6E56CF", color: "#fff", borderBottomRightRadius: 4 }
                     : { background: "var(--card)", color: "var(--text)", border: "1px solid var(--border)", borderBottomLeftRadius: 4 }}
                 >
                   {m.text}
@@ -151,7 +151,7 @@ export default function ContactDock() {
                 onClick={() => step === 0 ? submitName() : step === 2 ? submitLooking() : submitWhatsapp()}
                 aria-label="Send"
                 className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-white"
-                style={{ background: "var(--color-violet)" }}
+                style={{ background: "#6E56CF" }}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg>
               </button>
@@ -179,7 +179,7 @@ export default function ContactDock() {
         onClick={() => { if (chat) { setChat(false); } else { setOpen((v) => !v); } }}
         aria-label="Contact us"
         className="fixed bottom-[88px] right-5 z-[130] grid h-16 w-16 place-items-center rounded-full text-white shadow-[0_16px_40px_-10px_rgba(124,108,240,0.6)] transition-transform hover:scale-105 sm:right-6 lg:bottom-5"
-        style={{ background: "linear-gradient(135deg, var(--color-sky), var(--color-violet))" }}
+        style={{ background: "linear-gradient(135deg, #3E63DD, #6E56CF)" }}
       >
         {/* pulse ring */}
         <span className="absolute inset-0 rounded-full" style={{ background: "var(--color-violet)", animation: "fabPulse 2.4s ease-out infinite", opacity: 0.5 }} />

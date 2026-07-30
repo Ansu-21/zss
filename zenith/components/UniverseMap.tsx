@@ -19,7 +19,7 @@ type World = {
 
 const worlds: World[] = [
   {
-    id: "construction", label: "Construction", emoji: "🏗️", tint: "#F5A524", topCountry: "🇶🇦 Qatar",
+    id: "construction", label: "Construction", emoji: "🏗️", tint: "#C9A227", topCountry: "🇶🇦 Qatar",
     blurb: "Site safety officers keep the world's skylines rising without a single life lost.",
     courses: [
       { title: "Diploma in Construction Safety", slug: "diploma-construction-safety" },
@@ -29,7 +29,7 @@ const worlds: World[] = [
     x: 18, y: 24, size: 116,
   },
   {
-    id: "oilgas", label: "Oil & Gas", emoji: "🛢️", tint: "#7C6CF0", topCountry: "🇸🇦 Saudi Arabia",
+    id: "oilgas", label: "Oil & Gas", emoji: "🛢️", tint: "#6E56CF", topCountry: "🇸🇦 Saudi Arabia",
     blurb: "The highest-paying frontier in safety — refineries and rigs demand the best.",
     courses: [
       { title: "Diploma in Oil & Gas Safety", slug: "diploma-oil-gas-safety" },
@@ -39,7 +39,7 @@ const worlds: World[] = [
     x: 74, y: 16, size: 128,
   },
   {
-    id: "fire", label: "Fire & Safety", emoji: "🔥", tint: "#FF7A59", topCountry: "🇦🇪 UAE",
+    id: "fire", label: "Fire & Safety", emoji: "🔥", tint: "#B45309", topCountry: "🇦🇪 UAE",
     blurb: "The original safety discipline — controlling, preventing and beating fire.",
     courses: [
       { title: "Diploma in Fire & Safety", slug: "diploma-fire-safety" },
@@ -49,7 +49,7 @@ const worlds: World[] = [
     x: 12, y: 66, size: 120,
   },
   {
-    id: "industrial", label: "Industrial Safety", emoji: "⚙️", tint: "#4F8FF0", topCountry: "🇮🇳 India",
+    id: "industrial", label: "Industrial Safety", emoji: "⚙️", tint: "#3E63DD", topCountry: "🇮🇳 India",
     blurb: "Factories and plants run on people who manage risk every single shift.",
     courses: [
       { title: "Diploma in Industrial Safety", slug: "diploma-industrial-safety" },
@@ -59,7 +59,7 @@ const worlds: World[] = [
     x: 52, y: 50, size: 150,
   },
   {
-    id: "offshore", label: "Offshore", emoji: "🌊", tint: "#16A974", topCountry: "🇴🇲 Oman",
+    id: "offshore", label: "Offshore", emoji: "🌊", tint: "#148A5E", topCountry: "🇴🇲 Oman",
     blurb: "Out on the water, safety officers are the lifeline of every platform.",
     courses: [
       { title: "Confined Space", slug: "cert-confined-space" },
@@ -69,7 +69,7 @@ const worlds: World[] = [
     x: 80, y: 62, size: 112,
   },
   {
-    id: "environmental", label: "Environmental", emoji: "🌱", tint: "#15B87A", topCountry: "🇬🇧 UK",
+    id: "environmental", label: "Environmental", emoji: "🌱", tint: "#2BB183", topCountry: "🇬🇧 UK",
     blurb: "The future of safety — protecting people and the planet together.",
     courses: [
       { title: "Diploma in HSE", slug: "diploma-hse" },
