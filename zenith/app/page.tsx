@@ -10,10 +10,13 @@ import SafetyUniverse from "@/components/SafetyUniverse";
 import WhySafety from "@/components/WhySafety";
 import Journey from "@/components/Journey";
 import FAQ from "@/components/FAQ";
+import BrochureCard from "@/components/BrochureCard";
+import GoogleRating from "@/components/GoogleRating";
 import Footer from "@/components/Footer";
 import Img from "@/components/Img";
 import Link from "next/link";
 import { collections } from "@/data/courses";
+import { posts, fmtPostDate } from "@/data/posts";
 
 export default function Home() {
   const gulfRows = collections.filter((r) => /Gulf|construction/i.test(r.title));
@@ -162,7 +165,12 @@ export default function Home() {
       <Certificates />
 
       {/* TESTIMONIALS */}
-      <div id="stories"><Testimonials /></div>
+      <div id="stories">
+        <div className="mx-auto max-w-[1240px] px-6 pt-20 text-center" data-reveal>
+          <GoogleRating />
+        </div>
+        <Testimonials />
+      </div>
 
       {/* CLIENTS */}
       <Clients />
@@ -189,8 +197,56 @@ export default function Home() {
         </div>
       </section>
 
+      {/* BROCHURE */}
+      <section id="brochure" className="bg-alt py-20">
+        <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
+          <div data-reveal>
+            <div className="mono text-[12px] tracking-[0.12em]" style={{ color: "var(--color-violet)" }}>FOR YOU — AND YOUR PARENTS</div>
+            <h2 className="display mt-3 max-w-[18ch] text-[clamp(26px,3.8vw,42px)] font-bold leading-[1.06] tracking-[-0.03em] text-app">
+              Everything on two pages, made to be forwarded.
+            </h2>
+            <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-2">
+              The whole institute in one PDF — courses, accreditations, the journey and how to reach us.
+              Parents decide with something in hand. Give them this.
+            </p>
+          </div>
+          <div data-reveal>
+            <BrochureCard />
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <FAQ />
+
+      {/* BLOG */}
+      <section className="bg-app py-24">
+        <div className="mx-auto max-w-[1240px] px-6">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4" data-reveal>
+            <div>
+              <div className="mono text-[12px] tracking-[0.12em]" style={{ color: "var(--color-violet)" }}>THE CAREERS DESK</div>
+              <h2 className="display mt-3 max-w-[20ch] text-[clamp(26px,3.8vw,44px)] font-bold leading-[1.05] tracking-[-0.03em] text-app">
+                The questions you Google at midnight, answered honestly.
+              </h2>
+            </div>
+            <Link href="/blog" className="rounded-full border bd bg-card px-6 py-3 text-[14.5px] font-medium text-app transition-colors hover:border-[var(--color-violet)]">
+              All articles →
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+            {posts.slice(0, 3).map((p) => (
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="lift flex flex-col rounded-[22px] border bd bg-card p-7">
+                <div className="flex items-center gap-2.5 text-[12px]">
+                  <span className="rounded-full border bd px-2.5 py-0.5 font-semibold" style={{ color: "var(--color-violet)" }}>{p.category}</span>
+                  <span className="text-3">{p.readMins} min read</span>
+                </div>
+                <h3 className="display mt-3.5 flex-1 text-[19px] font-bold leading-snug text-app">{p.title}</h3>
+                <div className="mt-4 text-[13px] text-3">{fmtPostDate(p.date)}</div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* CLOSE */}
       <section className="relative overflow-hidden bg-alt py-28 text-center">

@@ -6,6 +6,7 @@ import RevealInit from "@/components/RevealInit";
 import LoaderHide from "@/components/LoaderHide";
 import StickyBar from "@/components/StickyBar";
 import MobileTabBar from "@/components/MobileTabBar";
+import { googleReviews } from "@/data/reviews";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zss.co.in"),
@@ -59,6 +60,12 @@ const schema = {
   areaServed: ["India", "United Arab Emirates", "Qatar", "Saudi Arabia", "Oman", "Kuwait"],
   sameAs: ["https://www.zss.co.in"],
   contactPoint: { "@type": "ContactPoint", telephone: "+91-9585252099", contactType: "admissions", availableLanguage: ["English", "Tamil"] },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: googleReviews.ratingValue,
+    ratingCount: googleReviews.ratingCount,
+    bestRating: 5,
+  },
 };
 
 const noFlash = `(function(){try{var t=localStorage.getItem('zenith-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})();`;

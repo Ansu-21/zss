@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { courses } from "@/data/courses";
+import { posts } from "@/data/posts";
 
 const BASE = "https://zss.co.in";
 
@@ -24,5 +25,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: c.track === "international" ? 0.8 : 0.7,
   }));
 
-  return [...staticPages, ...coursePages];
+  const blogPages: MetadataRoute.Sitemap = [
+    { url: `${BASE}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    ...posts.map((p) => ({
+      url: `${BASE}/blog/${p.slug}`,
+      lastModified: new Date(p.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ];
+
+  return [...staticPages, ...coursePages, ...blogPages];
 }

@@ -3,6 +3,11 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import CourseTracker from "@/components/CourseTracker";
 import Img from "@/components/Img";
+import BatchCalendar from "@/components/BatchCalendar";
+import BrochureCard from "@/components/BrochureCard";
+
+// Regenerate daily so the rolling batch calendar always shows future dates.
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return courses.map((c) => ({ slug: c.slug }));
@@ -104,6 +109,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
+      {/* UPCOMING BATCHES */}
+      <BatchCalendar course={c} />
+
       {/* FACT STRIP */}
       <section className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bd bg-[var(--border)] md:grid-cols-4">
         {[
@@ -162,6 +170,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </p>
             <Link href="/login" className="mt-4 inline-block rounded-full px-5 py-2.5 text-[14px] font-medium text-white" style={{background:"var(--color-coral)"}}>Get my personal plan</Link>
           </div>
+          <BrochureCard compact />
         </aside>
       </section>
 

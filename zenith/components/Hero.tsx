@@ -57,6 +57,9 @@ export default function Hero() {
               className="text-[15px] font-medium underline-offset-4 hover:underline" style={{ color: "var(--color-violet)" }}>
               Book free counselling
             </a>
+            <a href="#brochure" className="text-[15px] font-medium underline-offset-4 hover:underline" style={{ color: "var(--color-violet)" }}>
+              Download brochure
+            </a>
           </div>
 
           {/* trust indicators */}
