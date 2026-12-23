@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import CourseFinder from "@/components/CourseFinder";
@@ -7,11 +8,9 @@ import Clients from "@/components/Clients";
 import Closing from "@/components/Closing";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
-import Img from "@/components/Img";
 import Sign from "@/components/Sign";
 import { courses } from "@/data/courses";
 import { countIn, fields } from "@/data/fields";
-import { image } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -114,9 +113,9 @@ export default function Home() {
       </section>
 
       <section className="band">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <div className="relative aspect-[4/5] max-h-[560px] overflow-hidden rounded-2xl bg-tint max-lg:aspect-[4/3] max-lg:w-full">
-            <Img src={image("about/2.jpg")} alt="Training at Zenith Safety Solutions" className="h-full w-full object-cover" fallback={<span className="grid h-full place-items-center"><Sign sign={["must", "helmet"]} size={220} /></span>} />
+        <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-tint">
+            <Image src="/images/gallery/batch-2021-3.jpg" alt="The February 2021 diploma and IOSH batch with their trainer in the Trichy classroom" fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover" />
           </div>
           <div>
             <h2 className="h2 max-w-[18ch]">Started by an Air Force veteran, run the same way</h2>
@@ -124,7 +123,7 @@ export default function Home() {
               In the Air Force, safety is the discipline that decides who comes home. Our founder, a retired Indian Air Force officer, opened Zenith in Trichy on 1 June 2013 to bring that standard to local industry.
             </p>
             <dl className="mt-9 grid gap-x-10 border-t border-line sm:grid-cols-2">
-              {[["Accreditation", "NSDI accredited"], ["Quality system", "ISO certified"], ["Trainers", "Working safety professionals"], ["After the course", "Technical support stays open"]].map(([k, v]) => (
+              {[["Trainers", "Working safety professionals"], ["After the course", "Technical support stays open"]].map(([k, v]) => (
                 <div key={k} className="border-b border-line py-4"><dt className="text-[16px] text-soft">{k}</dt><dd className="text-[19px] font-bold">{v}</dd></div>
               ))}
             </dl>

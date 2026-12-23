@@ -18,7 +18,7 @@ const schema = {
 
 export default function FAQ() {
   return (
-    <section id="faq" className="band bg-alt">
+    <section id="faq" className="band">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.7fr]">
         <h2 className="h2 max-w-[14ch]">Questions people ask before joining</h2>

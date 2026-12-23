@@ -4,7 +4,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import ChatPanel from "@/components/ChatPanel";
 import MobileTabBar from "@/components/MobileTabBar";
-import { image, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", display: "swap" });
 
@@ -27,7 +27,7 @@ const schema = {
   "@type": "EducationalOrganization",
   name: site.name,
   url: site.url,
-  logo: image("logo/logo-dark.png"),
+  logo: `${site.url}/images/logo/logo-dark.png`,
   telephone: site.phone,
   email: site.email,
   foundingDate: "2013-06-01",
