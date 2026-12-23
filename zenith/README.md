@@ -10,7 +10,7 @@ Next.js 16, React 19 and Tailwind 4. Light and dark themes.
 ## Before launch
 
 1. **Set `LEADS_WEBHOOK_URL`** where the site is hosted. Until it is set, every form on the live site tells the visitor that the enquiry did not arrive and offers a WhatsApp message instead.
-2. **Move the photos.** They load from `https://www.zss.co.in/assets/images`. If this build replaces that site, those files disappear with it. Copy the old `assets` folder into `public/` and set `IMAGES` in `lib/site.ts` to `/assets/images`.
+2. **Renew the certificates.** The NSDI certificate on the old site ran to May 2023, and the one labelled ISO is a franchise affiliation that ran to March 2023. The site makes neither claim until there are current ones.
 3. **Check the course data** in `data/courses.ts`. Salary ranges and some durations are illustrative.
 4. **Check contact details** in `lib/site.ts`. Every page reads them from there.
 

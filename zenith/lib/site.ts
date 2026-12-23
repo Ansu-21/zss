@@ -14,8 +14,3 @@ export const site = {
 
 export const whatsapp = (text = "Hi Zenith, I have a question about your courses.") =>
   `https://wa.me/${site.phone.slice(1)}?text=${encodeURIComponent(text)}`;
-
-// Photos are served from the current live site. If this build replaces that
-// site, copy its /assets folder into /public and set this to "/assets/images".
-const IMAGES = "https://www.zss.co.in/assets/images";
-export const image = (path: string) => `${IMAGES}/${path}`;
