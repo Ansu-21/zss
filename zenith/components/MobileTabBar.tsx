@@ -2,57 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { openChat } from "@/lib/chat";
+import { whatsapp } from "@/lib/site";
 
-// Native-feeling bottom navigation for phones. Hidden on lg+ screens.
-const tabs = [
-  { href: "/", label: "Home", icon: <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> },
-  { href: "/courses", label: "Courses", icon: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></> },
-  { href: "/login", label: "Apply", icon: null }, // raised centre button
-  { href: "/plan", label: "Fees & EMI", icon: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M8 2v4M16 2v4M3 10h18" /></> },
-  { href: "/contact", label: "Contact", icon: <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /> },
-];
+const icon = (d: string) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+);
+const item = "flex h-16 w-full flex-col items-center justify-center gap-1 text-[13px] font-semibold leading-none text-soft aria-[current=page]:text-accent";
 
+// Bottom bar for phones: two places to look, two ways to talk to someone.
 export default function MobileTabBar() {
   const pathname = usePathname();
-
+  const current = (href: string) => (pathname.startsWith(href) ? "page" : undefined);
   return (
-    <nav
-      aria-label="Quick navigation"
-      className="fixed inset-x-0 bottom-0 z-[95] border-t bd lg:hidden"
-      style={{
-        background: "color-mix(in srgb, var(--bg) 92%, transparent)",
-        backdropFilter: "saturate(160%) blur(16px)",
-        paddingBottom: "env(safe-area-inset-bottom)",
-      }}
-    >
-      <div className="mx-auto grid h-16 max-w-[520px] grid-cols-5 items-center px-2">
-        {tabs.map((t) => {
-          const active = t.href === "/" ? pathname === "/" : pathname.startsWith(t.href);
-          if (t.label === "Apply") {
-            return (
-              <Link key={t.href} href={t.href} className="flex justify-center" aria-label="Apply now">
-                <span
-                  className="grid h-12 w-12 -translate-y-3 place-items-center rounded-full text-white shadow-[0_12px_28px_-8px_var(--color-coral)] transition-transform active:scale-95"
-                  style={{ background: "var(--color-coral)" }}
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
-                </span>
-              </Link>
-            );
-          }
-          return (
-            <Link
-              key={t.href}
-              href={t.href}
-              aria-current={active ? "page" : undefined}
-              className="flex flex-col items-center gap-1 py-1.5"
-              style={{ color: active ? "var(--color-violet)" : "var(--text-3)" }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{t.icon}</svg>
-              <span className="text-[10.5px] font-medium leading-none">{t.label}</span>
-            </Link>
-          );
-        })}
+    <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-[60] border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <div className="mx-auto grid max-w-[520px] grid-cols-4">
+        <Link href="/courses" aria-current={current("/courses")} className={item}>{icon("M4 5h16M4 12h16M4 19h10")}Courses</Link>
+        <Link href="/plan" aria-current={current("/plan")} className={item}>{icon("M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2")}Fees</Link>
+        <button onClick={openChat} className={item}>{icon("M4 4h16v12H10l-5 4v-4H4z")}Ask us</button>
+        <a href={whatsapp()} className={item}>{icon("M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 21l2.100-5.400A8.500 8.500 0 1 1 21 11.500ZM9 8.500c0 4 2.500 6.500 6.500 6.500l.5-2-2-1-1 1c-1-.5-1.500-1-2-2l1-1-1-2z")}WhatsApp</a>
       </div>
     </nav>
   );

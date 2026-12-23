@@ -1,31 +1,24 @@
 import { NextResponse } from "next/server";
+import { forward } from "@/lib/forward";
 
-// Receives a lead and forwards it to Zenith.
-//
-// To send leads to a Google Sheet:
-// 1. In your Sheet: Extensions → Apps Script, paste a doPost that appends e.parameter
-//    (or JSON.parse(e.postData.contents)) as a row, then Deploy → Web app (Anyone).
-// 2. Put that web-app URL in .env.local as  LEADS_WEBHOOK_URL=...
-// Without the env var, leads are logged to the server console so nothing breaks.
+const MAX_BODY = 10_000;
 
+// Receives an enquiry and forwards it. See README for the Google Sheet setup.
 export async function POST(req: Request) {
+  const text = await req.text();
+  if (text.length > MAX_BODY) return NextResponse.json({ ok: false }, { status: 413 });
+
+  let lead: Record<string, unknown>;
   try {
-    const lead = await req.json();
-
-    const webhook = process.env.LEADS_WEBHOOK_URL;
-    if (webhook) {
-      await fetch(webhook, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(lead),
-      }).catch((e) => console.error("Webhook forward failed:", e));
-    } else {
-      console.log("LEAD (no webhook configured):", lead);
-    }
-
-    return NextResponse.json({ ok: true });
-  } catch (e) {
-    console.error("Lead handler error:", e);
+    lead = JSON.parse(text);
+  } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
+  const filled = (v: unknown) => typeof v === "string" && v.trim().length > 0;
+  if (!filled(lead?.name) || !filled(lead?.whatsapp)) {
+    return NextResponse.json({ ok: false, error: "name and whatsapp are required" }, { status: 400 });
+  }
+
+  const ok = await forward(lead);
+  return NextResponse.json({ ok }, { status: ok ? 200 : 502 });
 }

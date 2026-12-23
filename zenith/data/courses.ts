@@ -8,9 +8,7 @@ export type Course = {
   slug: string;
   title: string;
   short: string;        // one-line tile description
-  image?: string;       // optional photo path, e.g. "/images/iosh.jpg" — omit to show placeholder
   track: Track;
-  collection: string;   // Netflix-style row this belongs to
   duration: string;
   mode: string;
   level?: string;
@@ -34,12 +32,11 @@ const international: Course[] = [
     title: "IOSH Managing Safely",
     short: "The UK card Gulf employers ask for by name.",
     track: "international",
-    collection: "Most asked for in the Gulf",
     duration: "3 days",
     mode: "Online or classroom",
     level: "IOSH Level 2",
     blurb:
-      "IOSH Managing Safely is the certification international employers recognise instantly. Three focused days that put a globally respected credential on your name — the single fastest way to signal you're ready for site responsibility abroad.",
+      "IOSH Managing Safely is the certification international employers recognise instantly. In three days you learn to assess risk, control hazards and take responsibility for safety on site.",
     outcomes: ["Safety Supervisor", "HSE Coordinator", "Site Safety Officer"],
     salaryLow: 4.5,
     salaryHigh: 9,
@@ -54,7 +51,7 @@ const international: Course[] = [
       "Measuring safety performance",
     ],
     faqs: [
-      { q: "Is IOSH valid in the Gulf?", a: "Yes — IOSH is recognised across the UAE, Qatar, Saudi Arabia, Oman and Kuwait, and is frequently named in job postings." },
+      { q: "Is IOSH valid in the Gulf?", a: "Yes. IOSH is recognised across the UAE, Qatar, Saudi Arabia, Oman and Kuwait, and is frequently named in job postings." },
       { q: "Do I need experience first?", a: "No. IOSH Managing Safely is designed as an entry point and assumes no prior safety training." },
     ],
     related: ["osha-30-general", "othm-level-6", "diploma-industrial-safety"],
@@ -64,7 +61,6 @@ const international: Course[] = [
     title: "IOSH Certificate in OSH (Level 3)",
     short: "A step up from Managing Safely.",
     track: "international",
-    collection: "Most asked for in the Gulf",
     duration: "Contact for schedule",
     mode: "Online or classroom",
     level: "IOSH Level 3",
@@ -85,7 +81,6 @@ const international: Course[] = [
     title: "IOSH Diploma in OSH (Level 6)",
     short: "Degree-level occupational safety.",
     track: "international",
-    collection: "For the senior-role jump",
     duration: "Contact for schedule",
     mode: "Online or classroom",
     level: "IOSH Level 6",
@@ -103,10 +98,9 @@ const international: Course[] = [
   },
   {
     slug: "osha-30-general",
-    title: "OSHA 30-Hour — General Industry",
+    title: "OSHA 30-Hour: General Industry",
     short: "The US standard for plant & manufacturing.",
     track: "international",
-    collection: "Most asked for in the Gulf",
     duration: "10 days",
     mode: "Online",
     blurb:
@@ -123,10 +117,9 @@ const international: Course[] = [
   },
   {
     slug: "osha-30-construction",
-    title: "OSHA 30-Hour — Construction",
+    title: "OSHA 30-Hour: Construction",
     short: "The US standard for sites & infrastructure.",
     track: "international",
-    collection: "Built for construction sites",
     duration: "10 days",
     mode: "Online",
     blurb:
@@ -138,7 +131,7 @@ const international: Course[] = [
     gulf: true,
     eligibility: "Open to all. No prerequisite.",
     curriculum: ["Fall protection", "Scaffolding", "Excavation", "Struck-by & caught-between hazards", "Electrical on site"],
-    faqs: [{ q: "Is this good for Gulf construction jobs?", a: "Yes — large Gulf construction and oil & gas contractors frequently specify OSHA Construction." }],
+    faqs: [{ q: "Is this good for Gulf construction jobs?", a: "Yes. large Gulf construction and oil & gas contractors frequently specify OSHA Construction." }],
     related: ["osha-30-general", "diploma-construction-safety", "cert-scaffolding-inspector"],
   },
   {
@@ -146,7 +139,6 @@ const international: Course[] = [
     title: "OTHM Level 6 Diploma",
     short: "UK-accredited, degree-equivalent HSE.",
     track: "international",
-    collection: "For the senior-role jump",
     duration: "Online — contact for schedule",
     mode: "Online",
     level: "OTHM Level 6",
@@ -164,10 +156,9 @@ const international: Course[] = [
   },
   {
     slug: "othm-level-7-env",
-    title: "OTHM Level 7 — Environmental Sustainability",
+    title: "OTHM Level 7: Environmental Sustainability",
     short: "Master's-level environmental management.",
     track: "international",
-    collection: "For the senior-role jump",
     duration: "Online — contact for schedule",
     mode: "Online",
     level: "OTHM Level 7",
@@ -188,7 +179,6 @@ const international: Course[] = [
     title: "ISO 45001:2018 Lead Auditor",
     short: "Audit occupational health & safety systems.",
     track: "international",
-    collection: "Become a lead auditor",
     duration: "Contact for schedule",
     mode: "Online or classroom",
     blurb:
@@ -208,7 +198,6 @@ const international: Course[] = [
     title: "ISO 14001:2015 Lead Auditor",
     short: "Audit environmental management systems.",
     track: "international",
-    collection: "Become a lead auditor",
     duration: "Contact for schedule",
     mode: "Online or classroom",
     blurb:
@@ -228,7 +217,6 @@ const international: Course[] = [
     title: "ISO 9001:2015 Lead Auditor",
     short: "Audit quality management systems.",
     track: "international",
-    collection: "Become a lead auditor",
     duration: "Contact for schedule",
     mode: "Online or classroom",
     blurb:
@@ -248,7 +236,6 @@ const international: Course[] = [
     title: "ISO 27001:2022 Lead Auditor",
     short: "Audit information security systems.",
     track: "international",
-    collection: "Become a lead auditor",
     duration: "Contact for schedule",
     mode: "Online or classroom",
     blurb:
@@ -285,23 +272,14 @@ const diplomaDefs: [string, string, string][] = [
   ["osh-environment", "Diploma in Occupational Safety, Health & Environment", "A complete grounding in workplace safety."],
 ];
 
-const diplomaCollections: Record<string, string> = {
-  "industrial-safety": "Where most careers begin",
-  hse: "Where most careers begin",
-  "construction-safety": "Built for construction sites",
-  "oil-gas-safety": "The Gulf oil & gas route",
-  "oil-exploration": "The Gulf oil & gas route",
-};
-
 const diplomas: Course[] = diplomaDefs.map(([slug, title, short]) => ({
   slug: `diploma-${slug}`,
   title,
   short,
   track: "diploma" as Track,
-  collection: diplomaCollections[slug] || "Diploma programs",
   duration: "1 month",
   mode: "Online or classroom",
-  blurb: `${title} is a one-month program that gives you a recognised qualification and the practical grounding employers look for. Zenith pairs the certificate with technical support and placement guidance — the part that actually turns a course into a career.`,
+  blurb: `${short} In one month you cover the principles and the practical work, with technical support and placement guidance from Zenith afterwards.`,
   outcomes: ["Safety Officer", "Safety Supervisor", "HSE Assistant"],
   salaryLow: 3,
   salaryHigh: 6.5,
@@ -326,7 +304,7 @@ const certDefs: [string, string, string][] = [
   ["manual-mechanical-handling", "Manual & Mechanical Handling", "Lift and move loads without injury."],
   ["scaffolding-inspector", "Scaffolding Inspector", "Inspect and sign off scaffolding."],
   ["scaffolding-technician", "Scaffolding Technician", "Erect and dismantle scaffolding safely."],
-  ["hira", "HIRA — Hazard ID & Risk Assessment", "The skill behind every safety role."],
+  ["hira", "HIRA: Hazard ID & Risk Assessment", "The skill behind every safety role."],
   ["working-at-height", "Working at Height", "Fall prevention and safe access."],
   ["chemical-handling", "Chemical Handling", "Handle hazardous substances correctly."],
   ["road-safety", "Road Safety", "Driver and transport safety."],
@@ -338,10 +316,9 @@ const certificates: Course[] = certDefs.map(([slug, title, short]) => ({
   title,
   short,
   track: "certificate" as Track,
-  collection: "One-day skills that stack up",
   duration: "1–4 days",
   mode: "Online or classroom",
-  blurb: `${title} is a short, focused certificate you can complete in days — a fast way to add a specific, verifiable skill to your profile. Stack several and they build into a serious safety résumé.`,
+  blurb: `${short} A short certificate you can finish in days, on its own or alongside a diploma.`,
   outcomes: ["Site Safety Assistant", "Specialist Operative"],
   salaryLow: 2.5,
   salaryHigh: 5,
@@ -355,37 +332,7 @@ const certificates: Course[] = certDefs.map(([slug, title, short]) => ({
 
 export const courses: Course[] = [...international, ...diplomas, ...certificates];
 
-
-// --- Live image URLs from zss.co.in (applied to specific courses) ---
-const liveImages: Record<string, string> = {
-  "diploma-fire-safety": "https://www.zss.co.in/assets/images/course/course-01.jpg",
-  "diploma-industrial-safety": "https://www.zss.co.in/assets/images/course/course-02.jpg",
-  "diploma-hse": "https://www.zss.co.in/assets/images/course/course-03.jpg",
-};
-for (const c of courses) {
-  if (liveImages[c.slug]) c.image = liveImages[c.slug];
-}
-
-
 export const getCourse = (slug: string) => courses.find((c) => c.slug === slug);
-
-// Netflix-style rows, ordered
-export const collections: { title: string; note?: string; slugs: string[] }[] = (() => {
-  const order = [
-    "Most asked for in the Gulf",
-    "The Gulf oil & gas route",
-    "Built for construction sites",
-    "For the senior-role jump",
-    "Become a lead auditor",
-    "Where most careers begin",
-    "Diploma programs",
-    "One-day skills that stack up",
-  ];
-  return order.map((title) => ({
-    title,
-    slugs: courses.filter((c) => c.collection === title).map((c) => c.slug),
-  })).filter((r) => r.slugs.length);
-})();
 
 export const trackMeta: Record<Track, { label: string; tagline: string }> = {
   international: { label: "International", tagline: "Globally recognised. Built for the Gulf and beyond." },
