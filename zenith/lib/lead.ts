@@ -1,72 +1,56 @@
 "use client";
 
-// This is the single source of truth for what a "lead" contains —
-// i.e. exactly what gets sent to Zenith when a student logs in to unlock
-// their report. In production this object is POSTed to /api/leads and
-// written to a Google Sheet / CRM. Here it's kept in memory for the demo.
+// Everything that leaves the site as an enquiry goes through sendLead, so
+// every form reports a failed delivery instead of claiming success.
 
-export type Lead = {
-  // identity (collected at login)
+export type LeadPayload = { name: string; whatsapp: string; source: string } & Record<string, unknown>;
+
+export async function sendLead(lead: LeadPayload): Promise<boolean> {
+  try {
+    const res = await fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ viewedCourses: getViewed(), capturedAt: new Date().toISOString(), ...lead }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+// Indian numbers are 10 digits; Gulf numbers with a country code run to 13.
+export const validPhone = (v: string) => /^\+?[\d\s-]+$/.test(v.trim()) && v.replace(/\D/g, "").length >= 8 && v.replace(/\D/g, "").length <= 15;
+
+export type Report = {
   name: string;
   whatsapp: string;
-  email: string;
-  // career profile (from the simulator)
   education: string;
   experience: string;
   interest: string;
   gulfInterest: boolean;
-  // computed
-  careerScore: number;
-  recommendedCourses: string[]; // slugs Zenith suggests
-  // behaviour (so the counselor knows what they care about)
-  viewedCourses: string[];      // slugs they opened
-  capturedAt: string;
+  recommendedCourses: string[];
+  delivered: boolean;
 };
 
-const KEY = "zenith_lead";
+const KEY = "zenith_report";
 const VIEWED = "zenith_viewed";
 
-export function isLoggedIn(): boolean {
-  if (typeof window === "undefined") return false;
-  return !!sessionStorage.getItem(KEY);
-}
+const read = (key: string) => {
+  try { return sessionStorage.getItem(key); } catch { return null; }
+};
+const write = (key: string, value: unknown) => {
+  try { sessionStorage.setItem(key, JSON.stringify(value)); } catch {}
+};
 
-export function getLead(): Lead | null {
-  if (typeof window === "undefined") return null;
-  const raw = sessionStorage.getItem(KEY);
-  return raw ? (JSON.parse(raw) as Lead) : null;
-}
-
-export function trackView(slug: string) {
-  if (typeof window === "undefined") return;
-  const raw = sessionStorage.getItem(VIEWED);
-  const list: string[] = raw ? JSON.parse(raw) : [];
-  if (!list.includes(slug)) {
-    list.push(slug);
-    sessionStorage.setItem(VIEWED, JSON.stringify(list));
-  }
-}
+export const saveReport = (r: Report) => write(KEY, r);
+export const rawReport = () => read(KEY);
 
 export function getViewed(): string[] {
-  if (typeof window === "undefined") return [];
-  const raw = sessionStorage.getItem(VIEWED);
+  const raw = read(VIEWED);
   return raw ? JSON.parse(raw) : [];
 }
 
-export function saveLead(partial: Omit<Lead, "viewedCourses" | "capturedAt">) {
-  const lead: Lead = {
-    ...partial,
-    viewedCourses: getViewed(),
-    capturedAt: new Date().toISOString(),
-  };
-  sessionStorage.setItem(KEY, JSON.stringify(lead));
-
-  // Send the lead to Zenith (forwarded to a Google Sheet / CRM by /api/leads).
-  fetch("/api/leads", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(lead),
-  }).catch((e) => console.error("Lead send failed:", e));
-
-  return lead;
+export function trackView(slug: string) {
+  const list = getViewed();
+  if (!list.includes(slug)) write(VIEWED, [...list, slug]);
 }

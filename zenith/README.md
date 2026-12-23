@@ -1,76 +1,53 @@
-# Zenith Safety Solutions — website
+# Zenith Safety Solutions website
 
-Premium, concept-led site. Light + dark mode (toggle in nav). Sky-blue trust + violet aspiration + coral CTA palette.
-<!-- hello -->
-## Run
+Next.js 16, React 19 and Tailwind 4. Light and dark themes.
+
     npm install
     npm run dev      # http://localhost:3000
+    npm run build && npm start
+    npm run lint
 
-## Pages
-- / : landing hero + the work + 40-course universe + Gulf + why Zenith + testimonials + close
-- /courses : full course universe
-- /courses/[slug] : a full SEO page for each of the 40 real courses
-- /login : gated career quiz
-- /report : unlocked personal report (and shows the exact lead data sent to you)
+## Before launch
 
-## Lead capture -> your inbox / sheet
-Every signup POSTs to /api/leads (app/api/leads/route.ts) with:
-name, whatsapp, email, education, experience, interest, gulfInterest,
-careerScore, recommendedCourses[], viewedCourses[], capturedAt.
+1. **Set `LEADS_WEBHOOK_URL`** where the site is hosted. Until it is set, every form on the live site tells the visitor that the enquiry did not arrive and offers a WhatsApp message instead.
+2. **Move the photos.** They load from `https://www.zss.co.in/assets/images`. If this build replaces that site, those files disappear with it. Copy the old `assets` folder into `public/` and set `IMAGES` in `lib/site.ts` to `/assets/images`.
+3. **Check the course data** in `data/courses.ts`. Salary ranges and some durations are illustrative.
+4. **Check contact details** in `lib/site.ts`. Every page reads them from there.
 
-To receive leads in a Google Sheet:
-1. Sheet -> Extensions -> Apps Script. Add:
-     function doPost(e){
-       var d = JSON.parse(e.postData.contents);
-       var s = SpreadsheetApp.getActiveSheet();
-       s.appendRow([new Date(), d.name, d.whatsapp, d.email, d.education,
-         d.experience, d.interest, d.gulfInterest, d.careerScore,
-         (d.recommendedCourses||[]).join(", "), (d.viewedCourses||[]).join(", ")]);
-       return ContentService.createTextOutput("ok");
-     }
-2. Deploy -> Web app -> Execute as you -> Access: Anyone. Copy the URL.
-3. Create .env.local:  LEADS_WEBHOOK_URL=<that url>
-Without the env var, leads are logged to the server console (nothing breaks).
+## Enquiries to a Google Sheet
 
-## IMAGES to add
-- Hero visual: components/Hero.tsx — the .photo panel. Add a real training photo (CSS background-image or an <img>), 4:5 portrait.
-- "The work" panel: app/page.tsx, the .photo block, 5:6 portrait.
-- Course images: set the optional `image` field per course in data/courses.ts ("/images/iosh.jpg"). Drop files in public/images/. ~8 category photos reused across tracks is enough.
-- Testimonial photos: add `photo` per entry in data/testimonials.ts.
-- Logo: replace the "Z" mark in components/Nav.tsx with the eagle logo.
+1. In the Sheet: Extensions, Apps Script. Add:
 
-## Replace before launch
-- data/testimonials.ts : real student names, quotes, roles, photos (current ones are placeholders).
-- data/courses.ts : salaryLow/High, demand, durations are ILLUSTRATIVE — set real values.
-- WhatsApp number 919585252099 is from your brochure; confirm it's current.
+        function doPost(e) {
+          var d = JSON.parse(e.postData.contents);
+          SpreadsheetApp.getActiveSheet().appendRow([
+            new Date(), d.source, d.name, d.whatsapp, d.email, d.interest, d.message,
+            d.education, d.experience, d.gulfInterest,
+            (d.recommendedCourses || []).join(", "), (d.viewedCourses || []).join(", "),
+            d.score, d.prize, d.coupon
+          ]);
+          return ContentService.createTextOutput("ok");
+        }
 
-## Update (real data integrated)
-- Testimonials: now the real ones from your live site (Rajesh R, Karthikeyan, Baskar, Kingsley) in data/testimonials.ts. Photos load from /assets/images/testimonial/ — copy that folder into /public.
-- Categories section (Diploma 15 / Certificate 13 / IOSH 1 / International 2) added after the hero, matching your reference image.
-- Clients section uses /assets/images/brand/c1..c11.jpg — copy your existing /assets/images/brand/ folder into /public to make logos appear.
-- Course pages + tiles now show rating stars.
-- Nav transparency fixed (always has a readable frosted background).
-- Hero/proof stats use real site figures (29K+ enrolled, since 2013, ISO + NSDI). NOTE: your brochure said "5,000 trained" while the live site shows "29.3K enrolled" — pick the accurate number and set it in components/Hero.tsx and app/page.tsx.
+2. Deploy as a web app. Execute as: you. Access: Anyone. Copy the URL.
+3. Put `LEADS_WEBHOOK_URL=<that url>` in `.env.local`, and in the host's settings.
 
-### To make all images appear
-Copy your current site's `assets/` folder into this project's `/public/` folder, so paths like `/assets/images/brand/c1.jpg` resolve. Then set per-course `image` fields in data/courses.ts if you want photos on course tiles.
+`source` says which form it came from: `contact`, `company`, `chat`, `career-plan`, `quiz`, or `course-<name>`.
 
+## Design
 
-## Images — now wired to LIVE URLs
-All images now load directly from your live site (https://www.zss.co.in/assets/...):
-- Client logos: brand/c1..c11.jpg
-- Testimonial photos: testimonial/testimonial-01..04.png
-- Course tiles (Fire & Safety, Industrial Safety, HSE): course/course-01..03.jpg
-- Hero + "the work" photos: about/about-03.webp, about/1.jpg
-No folder copying needed — they appear automatically in any browser.
-To add more course photos: set the `image` field per course in data/courses.ts to a full
-https://www.zss.co.in/assets/images/course/... URL (or upload new ones to that path).
-If any image 404s, it hides itself gracefully and the gradient placeholder shows.
+- **Signs.** Every course has an ISO 7010 style safety sign, drawn in `components/Sign.tsx` and assigned in `data/fields.ts`. Red square is fire, yellow triangle is a hazard, green square is a safe condition, blue circle is a required action. Sign colours are used only on signs.
+- **Colour.** Signal blue leads. Hi-vis yellow marks the main button on blue. Tokens are at the top of `app/globals.css`.
+- **Type.** Overpass, which is based on road sign lettering.
+- **Hero.** `components/SiteScene.tsx` is one SVG, cropped differently for phones and desktops.
 
-## New interactive features
-- Safety Universe map (components/SafetyUniverse.tsx): six orbiting "planets" (safety domains); tap one to see its courses, job roles, and the country with highest demand. Edit the `worlds` array to change countries/courses.
-- Why Safety section (components/WhySafety.tsx): impact stats + interactive course→role career-path map.
-- Founder section (components/Founder.tsx): premium editorial Air Force heritage layout (uses about/2.jpg).
-- Quiz + reward (app/quiz/page.tsx, app/api/quiz/route.ts): 5-question safety quiz; score 3+ to spin a prize wheel; generates a unique coupon (ZSS-INITIALS-XXXX) and lets them claim on WhatsApp. Results POST to /api/quiz.
-  - IP GATING: app/api/quiz uses an in-memory Set keyed by IP — this is BEST-EFFORT and resets on restart / isn't shared across serverless instances. For a real one-play-per-IP guarantee, back it with a database or KV store (Upstash Redis, Vercel KV). The client also gets blocked if the API reports the IP already played.
-  - Prize odds are in the `prizes` array (weights) in app/quiz/page.tsx.
+## Where things are
+
+- `data/courses.ts`: the courses. `data/fields.ts`: field and sign for each course.
+- `lib/recommend.ts`: the suggestions on the homepage, fees page and career plan.
+- `components/CourseBrowser.tsx`: search and filters. They live in the address, for example `/courses?field=fire`.
+- `lib/lead.ts` and `lib/forward.ts`: sending enquiries, in the browser and on the server.
+
+## Known limit
+
+The quiz allows one try per IP address, but remembers it in memory only. It resets when the server restarts. Use a database or key-value store if the rewards need a firm limit.

@@ -1,8 +1,12 @@
-import { courses, getCourse } from "@/data/courses";
+import { courses, getCourse, trackMeta } from "@/data/courses";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import CourseTracker from "@/components/CourseTracker";
-import Img from "@/components/Img";
+import EnquiryForm from "@/components/EnquiryForm";
+import Footer from "@/components/Footer";
+import Sign from "@/components/Sign";
+import { signOf } from "@/data/fields";
+import { whatsapp } from "@/lib/site";
 
 export function generateStaticParams() {
   return courses.map((c) => ({ slug: c.slug }));
@@ -13,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = getCourse(slug);
   if (!c) return {};
   return {
-    title: `${c.title} — Course, Careers & Salary | Zenith Safety Solutions`,
-    description: `${c.title} in Trichy. ${c.short} Careers: ${c.outcomes.join(", ")}. Eligibility, duration, certification and placement support.`,
+    title: `${c.title} Course in Trichy and Online`,
+    description: `${c.title}: ${c.short} See duration, eligibility, syllabus and the jobs it leads to, including ${c.outcomes.slice(0, 2).join(" and ")}.`,
     alternates: { canonical: `/courses/${slug}` },
   };
 }
@@ -34,7 +38,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     provider: { "@type": "EducationalOrganization", name: "Zenith Safety Solutions", sameAs: "https://zss.co.in" },
     hasCourseInstance: {
       "@type": "CourseInstance",
-      courseMode: c.mode.toLowerCase().includes("online") ? ["online", "onsite"] : ["onsite"],
+      courseMode: [/online/i.test(c.mode) && "online", /classroom/i.test(c.mode) && "onsite"].filter(Boolean),
       location: { "@type": "Place", name: "Zenith Safety Solutions, Trichy", address: "Trichy, Tamil Nadu, India" },
     },
     occupationalCredentialAwarded: c.level || c.title,
@@ -56,132 +60,111 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       }
     : null;
 
+  const askDates = /contact/i.test(c.duration);
+  const facts = [
+    ["Duration", askDates ? "Ask for dates" : c.duration],
+    ["Mode", c.mode],
+    ["Level", c.level || trackMeta[c.track].label],
+    ["Indicative salary*", `₹${c.salaryLow} to ${c.salaryHigh} lakh a year`],
+  ];
+  const ask = `Hi Zenith, I'd like the fee and next batch date for ${c.title}.`;
+
   return (
-    <main className="mx-auto max-w-[1180px] px-6 pb-24">
+    <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
       <CourseTracker slug={c.slug} />
 
-      {/* breadcrumb */}
-      <div className="pt-8 text-[13px] text-3">
-        <Link href="/courses" className="hover:text-app">Courses</Link> <span className="mx-1.5">/</span>
-        <span className="capitalize">{c.track}</span> <span className="mx-1.5">/</span> {c.title}
+      <section className="on-blue">
+        <div className="wrap grid items-center gap-8 py-10 lg:grid-cols-[1fr_320px] lg:gap-16 lg:py-16">
+          <div>
+            <nav aria-label="Breadcrumb" className="mb-6 text-[16px] text-white/85">
+              <Link href="/courses" className="underline underline-offset-4">Courses</Link>
+              <span className="mx-2" aria-hidden="true">/</span>
+              <Link href={`/courses?track=${c.track}`} className="underline underline-offset-4">{trackMeta[c.track].label}</Link>
+            </nav>
+            <Sign sign={signOf(c)} size={88} className="mb-5 lg:hidden" />
+            <h1 className="h1 max-w-[17ch]">{c.title}</h1>
+            <p className="lead mt-5 text-white/90">{c.short}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={whatsapp(ask)} className="btn btn-hi">Get fee and dates</a>
+              <a href="#enquire" className="btn btn-line">Ask a question</a>
+            </div>
+          </div>
+          <Sign sign={signOf(c)} size={320} className="hidden lg:block" />
+        </div>
+      </section>
+
+      <section className="bg-alt">
+        <dl className="wrap grid grid-cols-2 gap-x-8 gap-y-6 py-8 lg:grid-cols-4">
+          {facts.map(([k, v]) => <div key={k}><dt className="text-[16px] text-soft">{k}</dt><dd className="text-[19px] font-bold leading-snug">{v}</dd></div>)}
+        </dl>
+      </section>
+
+      <div className="wrap band grid gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+        <div className="space-y-14">
+          <section>
+            <h2 className="h2">About this course</h2>
+            <p className="lead mt-4 text-soft">{c.blurb}</p>
+          </section>
+          <section>
+            <h2 className="h2">What you will learn</h2>
+            <ul className="mt-5 border-t border-line">{c.curriculum.map((x) => <li key={x} className="border-b border-line pb-3 pt-4 text-[19px] font-semibold">{x}</li>)}</ul>
+          </section>
+          <section>
+            <h2 className="h2">Common questions</h2>
+            <div className="mt-5">{c.faqs.map((f) => <details key={f.q} className="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+          </section>
+        </div>
+        <aside className="space-y-10 lg:pt-2">
+          <section>
+            <h2 className="h3">Who can join</h2>
+            <p className="mt-2 text-soft">{c.eligibility}</p>
+          </section>
+          <section>
+            <h2 className="h3">Jobs it leads to</h2>
+            <ul className="mt-2 space-y-1 text-soft">{c.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
+          </section>
+          <section>
+            <h2 className="h3">Our advice</h2>
+            <p className="mt-2 text-soft">
+              {c.gulf
+                ? "A good choice if you are aiming for the Gulf. Check the job postings you want first, and talk to us about placement early."
+                : "A solid start for work in India. Add an international certificate when you are ready to look abroad."}
+            </p>
+            <Link href="/plan" className="link mt-3 inline-block">Compare with other courses</Link>
+          </section>
+        </aside>
       </div>
 
-      {/* HERO */}
-      <section className="grid gap-10 pt-8 md:grid-cols-[1.3fr_1fr] md:items-end">
-        <div>
-          <div className="mb-3 flex items-center gap-2">
-            {c.gulf && <span className="rounded-full bg-[var(--color-violet-soft)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-violet)]">Strong Gulf demand</span>}
-            <span className="mono text-[12px] text-3">{c.level || c.track.toUpperCase()}</span>
+      <section id="enquire" className="band bg-alt">
+        <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <div>
+            <h2 className="h2">Ask about this course</h2>
+            <p className="mt-4 max-w-[40ch] text-soft">Fees, batch dates, or whether it suits you. We reply on WhatsApp.</p>
           </div>
-          <h1 className="text-[clamp(32px,5vw,58px)] font-semibold leading-[1] tracking-[-0.04em]">{c.title}</h1>
-          <div className="mt-3 flex items-center gap-3">
-            <div className="flex" aria-label="Rated 4.9 out of 5">
-              {[0, 1, 2, 3, 4].map((s) => (
-                <svg key={s} width="18" height="18" viewBox="0 0 24 24" fill={s < 5 ? "#F5A524" : "none"} stroke="#F5A524" strokeWidth="1.5">
-                  <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 21l1.4-6.8L2.2 9.5l6.9-.8L12 2z" />
-                </svg>
+          <EnquiryForm source={`course-${c.slug}`} course={c.title} />
+        </div>
+      </section>
+
+      {related.length > 0 && (
+        <section className="band">
+          <div className="wrap">
+            <h2 className="h2">Related courses</h2>
+            <div className="mt-8 grid gap-4 lg:grid-cols-3">
+              {related.map((r) => r && (
+                <Link key={r.slug} href={`/courses/${r.slug}`} className="panel flex items-center gap-5 p-5">
+                  <Sign sign={signOf(r)} size={64} />
+                  <span><span className="h3 block">{r.title}</span><span className="mt-0.5 block text-[16px] leading-snug text-soft">{r.short}</span></span>
+                </Link>
               ))}
             </div>
-            <span className="text-[14px] font-medium text-app">4.9</span>
-            <span className="text-[13px] text-2">· trusted by students across India &amp; the Gulf</span>
-          </div>
-          <p className="mt-5 max-w-[50ch] text-[18px] leading-[1.55] text-2">{c.blurb}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/login" className="rounded-full px-7 py-3.5 text-[15px] font-medium text-white transition-transform hover:-translate-y-px" style={{background:"var(--color-coral)"}}>Apply / get details</Link>
-            <a href="https://wa.me/919585252099" className="rounded-full border bd px-6 py-3.5 text-[15px] font-medium transition-colors hover:bd">Ask on WhatsApp</a>
-          </div>
-        </div>
-        {/* image placeholder — set c.image in data/courses.ts to render a photo */}
-        <div className="aspect-[4/3] overflow-hidden rounded-2xl border bd bg-alt">
-          {c.image ? (
-            <Img src={c.image} alt={`${c.title} training at Zenith`} className="h-full w-full object-cover" />
-          ) : (
-            <div className="flex h-full items-center justify-center text-[13px] text-3">Course image</div>
-          )}
-        </div>
-      </section>
-
-      {/* FACT STRIP */}
-      <section className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bd bg-[var(--border)] md:grid-cols-4">
-        {[
-          ["Duration", c.duration],
-          ["Mode", c.mode],
-          ["Salary range*", `₹${c.salaryLow}–${c.salaryHigh} LPA`],
-          ["Industry demand", c.demand],
-        ].map(([k, v]) => (
-          <div key={k} className="bg-card p-6">
-            <div className="text-[12px] uppercase tracking-[0.06em] text-3">{k}</div>
-            <div className="mt-1.5 text-[19px] font-semibold tracking-[-0.02em]">{v}</div>
-          </div>
-        ))}
-      </section>
-
-      {/* BODY GRID */}
-      <section className="mt-14 grid gap-12 md:grid-cols-[1.4fr_1fr]">
-        <div>
-          <h2 className="text-[24px] font-semibold tracking-[-0.03em]">What you&apos;ll learn</h2>
-          <ul className="mt-4 space-y-2.5">
-            {c.curriculum.map((x) => (
-              <li key={x} className="flex gap-3 text-[16px] text-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-sky)]" />{x}</li>
-            ))}
-          </ul>
-
-          <h2 className="mt-12 text-[24px] font-semibold tracking-[-0.03em]">Where it takes you</h2>
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            {c.outcomes.map((o) => (
-              <span key={o} className="rounded-full border bd bg-card px-4 py-2 text-[14px]">{o}</span>
-            ))}
-          </div>
-
-          <h2 className="mt-12 text-[24px] font-semibold tracking-[-0.03em]">Questions students ask</h2>
-          <div className="mt-4 divide-y divide-line border-y bd">
-            {c.faqs.map((f) => (
-              <details key={f.q} className="group py-4">
-                <summary className="flex cursor-pointer items-center justify-between text-[16px] font-medium">{f.q}<span className="text-3 transition-transform group-open:rotate-45">+</span></summary>
-                <p className="mt-2.5 max-w-[55ch] text-[15px] text-2">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-
-        {/* SIDEBAR: eligibility + Zenith's suggestion */}
-        <aside className="space-y-5">
-          <div className="rounded-2xl border bd bg-card p-6">
-            <div className="text-[12px] uppercase tracking-[0.06em] text-3">Who it&apos;s for</div>
-            <p className="mt-2 text-[15px] text-2">{c.eligibility}</p>
-          </div>
-          <div className="rounded-2xl border border-[var(--color-violet)]/30 bg-[var(--color-violet-soft)] p-6">
-            <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[var(--color-violet)]">Zenith&apos;s honest take</div>
-            <p className="mt-2 text-[15px] text-2">
-              {c.gulf
-                ? "If the Gulf is your goal, this is one of the credentials employers there actually name. Pair it with a placement conversation early — that's where the real difference is made."
-                : "A solid foundation. On its own it opens doors in India; stack an international certification on top when you're ready to look abroad."}
-            </p>
-            <Link href="/login" className="mt-4 inline-block rounded-full px-5 py-2.5 text-[14px] font-medium text-white" style={{background:"var(--color-coral)"}}>Get my personal plan</Link>
-          </div>
-        </aside>
-      </section>
-
-      {/* RELATED */}
-      {related.length > 0 && (
-        <section className="mt-16">
-          <h2 className="mb-5 text-[22px] font-semibold tracking-[-0.03em]">People also look at</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {related.map((r) => r && (
-              <Link key={r.slug} href={`/courses/${r.slug}`} className="rounded-2xl border bd bg-card p-5 transition-all hover:-translate-y-0.5 hover:bd">
-                <h3 className="text-[17px] font-semibold tracking-[-0.02em]">{r.title}</h3>
-                <p className="mt-1.5 text-[13px] text-2">{r.short}</p>
-                <div className="mono mt-2 text-[12px] text-[var(--color-emerald)]">↑ ₹{r.salaryLow}–{r.salaryHigh} LPA</div>
-              </Link>
-            ))}
+            <p className="mt-10 text-[15px] text-soft">*Salary figures are indicative and not a promise. What you earn depends on your experience, employer and location.</p>
           </div>
         </section>
       )}
-
-      <p className="mt-12 text-[12px] text-3">*Salary ranges are illustrative guidance, not a guarantee. Actual outcomes depend on experience, location and effort.</p>
+      <Footer />
     </main>
   );
 }

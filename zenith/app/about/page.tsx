@@ -1,156 +1,89 @@
+import type { Metadata } from "next";
+import Clients from "@/components/Clients";
+import Closing from "@/components/Closing";
 import Footer from "@/components/Footer";
 import Img from "@/components/Img";
-import Clients from "@/components/Clients";
+import PageHead from "@/components/PageHead";
+import Sign from "@/components/Sign";
 import Testimonials from "@/components/Testimonials";
-import Link from "next/link";
+import { image } from "@/lib/site";
 
-export const metadata = {
-  title: "About Zenith Safety Solutions — Health & Safety Training in Trichy",
-  description:
-    "Established in Trichy in 2013, Zenith Safety Solutions is an accredited health & safety training body. Our vision, mission, and why students across India and the Gulf choose us.",
+export const metadata: Metadata = {
+  title: "About Us: Safety Training in Trichy Since 2013",
+  description: "Zenith Safety Solutions opened in Trichy on 1 June 2013. Founded by a retired Indian Air Force officer, we train safety officers for industry in India and the Gulf.",
+  alternates: { canonical: "/about" },
 };
 
-const missionPoints = [
-  "Provide a safe, potent environment where people can renew and evolve in ways they never imagined.",
-  "Deliver quality programmes with the highest level of service and customer care, tailored to each learner.",
-  "Offer training, advice and support across health & safety, first aid, supervision and industrial safety.",
-  "Bring international best practices to Trichy across construction and industrial markets.",
-  "Encourage people of all ages and backgrounds to develop a safety culture through training and practice.",
+const mission = [
+  ["Teach from experience", "Our trainers and assessors have worked in the fields they teach, and are qualified to train as well."],
+  ["Fit the course to the learner", "People of all ages and backgrounds learn here. We listen first, then adapt the training."],
+  ["Bring good practice home", "We bring international practice to construction and industry in and around Trichy."],
+  ["Stay available", "Technical support from our experts continues through your career, after the course has ended."],
 ];
 
-const whyChoose = [
-  ["Expert trainers", "Qualified trainers and assessors with real operational experience in their fields."],
-  ["Innovative training", "Practical, result-oriented methods that put learner experience first."],
-  ["Lifelong support", "Technical support from our experts throughout your career, not just during the course."],
+const certificates = [
+  { title: "NSDI accreditation", src: "others/iso1.jpg" },
+  { title: "ISO certification", src: "others/iso2.jpg" },
 ];
 
 export default function AboutPage() {
   return (
     <main>
-      {/* HERO */}
-      <section className="hero-wash relative overflow-hidden pt-36 pb-20">
-        <div className="pointer-events-none absolute -right-32 top-10 h-[420px] w-[420px] rounded-full opacity-60 blur-[130px]" style={{ background: "var(--color-violet-soft)" }} />
-        <div className="relative mx-auto max-w-[1240px] px-6">
-          <div className="mono text-[12px] tracking-[0.12em] text-3">ABOUT US</div>
-          <h1 className="display mt-3 max-w-[20ch] text-[clamp(34px,5.4vw,68px)] font-bold leading-[1.0] tracking-[-0.03em] text-app">
-            Do you need an accredited health &amp; safety qualification?
-          </h1>
-          <p className="mt-6 max-w-[58ch] text-[18px] leading-[1.6] text-2">
-            Zenith Safety Solutions was established in Trichy on 1 June 2013 to meet the needs of local
-            industry for high-quality technical training in Health, Safety &amp; Environment — accredited by
-            various local and international bodies.
-          </p>
-        </div>
-      </section>
+      <PageHead
+        title="Training safety officers in Trichy since 2013"
+        text="Zenith Safety Solutions opened on 1 June 2013 to give local industry good technical training in health, safety and environment."
+        aside={<Sign sign={["must", "helmet"]} size={260} className="hidden justify-self-end lg:block" />}
+      />
 
-      {/* STORY + GALLERY */}
-      <section className="bg-app py-20">
-        <div className="mx-auto grid max-w-[1240px] gap-12 px-6 lg:grid-cols-2 lg:items-center">
+      <section className="band">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
-            <div className="mono text-[12px] tracking-[0.12em]" style={{ color: "var(--color-violet)" }}>WHO WE ARE</div>
-            <h2 className="display mt-3 text-[clamp(26px,3.6vw,42px)] font-bold leading-[1.1] tracking-[-0.03em] text-app">
-              The best education services for your safety career.
-            </h2>
-            <div className="mt-5 space-y-4 text-[16px] leading-[1.65] text-2">
-              <p>Zenith is a training body accredited by various local and international bodies, providing services in Health and Safety.</p>
-              <p>Our institute is set in a pleasant environment with friendly staff. We provide a range of safety officer courses that enhance your career as a specialist in your chosen area and make you highly employable — helping you transition seamlessly between professional levels.</p>
-            </div>
-            <div className="mt-7 rounded-2xl border bd bg-cardAlt p-6">
-              <div className="flex items-center gap-2 text-[15px] font-semibold text-app">
-                <span className="grid h-7 w-7 place-items-center rounded-lg text-white" style={{ background: "var(--color-violet)" }}>★</span>
-                Our Vision
-              </div>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-2">
-                To become a world leader in high-quality safety training and strive to create an accident-free world.
-              </p>
+            <h2 className="h2 max-w-[20ch]">An Air Force habit, brought to the classroom</h2>
+            <div className="mt-5 max-w-[60ch] space-y-4 text-[18px] text-soft">
+              <p>Our founder is a retired officer of the Indian Air Force, where safety is not paperwork. It is the discipline that decides who comes home.</p>
+              <p>Zenith was built to carry that standard into every class. We are accredited by local and international bodies, and we review our courses all the time using what students and employers tell us.</p>
+              <p className="font-bold text-ink">Our aim is to lead the world in safety training, and to help create a world without accidents.</p>
             </div>
           </div>
+          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-tint">
+            <Img src={image("about/1.jpg")} alt="A training session at Zenith" className="h-full w-full object-cover" fallback={<span className="grid h-full place-items-center"><Sign sign={["safe", "exit"]} size={180} /></span>} />
+          </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-2 gap-4">
-            {["1", "2", "3", "4"].map((n, i) => (
-              <div key={n} className={`photo overflow-hidden rounded-2xl ${i % 2 ? "mt-6" : ""}`} style={{ aspectRatio: "1 / 1.1" }}>
-                <Img src={`https://www.zss.co.in/assets/images/about/${n}.jpg`} alt="Zenith training" className="h-full w-full object-cover" />
-              </div>
+      <section className="band bg-alt">
+        <div className="wrap">
+          <h2 className="h2">How we work</h2>
+          <div className="mt-9 grid gap-x-14 sm:grid-cols-2">
+            {mission.map(([h, t]) => <div key={h} className="border-t border-line py-6"><h3 className="h3">{h}</h3><p className="mt-2 max-w-[52ch] text-soft">{t}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <h2 className="h2">Our accreditation</h2>
+            <p className="mt-4 max-w-[42ch] text-soft">Ask to see the originals when you visit. You can also ask any institute you are considering for theirs.</p>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {certificates.map((c) => (
+              <li key={c.title} className="panel overflow-hidden">
+                <a href={image(c.src)} className="block">
+                  <span className="grid h-64 place-items-center overflow-hidden bg-tint">
+                    <Img src={image(c.src)} alt={`${c.title} certificate`} className="h-full w-full object-contain p-4" fallback={<Sign sign={["must", "check"]} size={120} />} />
+                  </span>
+                  <span className="h3 block px-5 pb-4 pt-5">{c.title}</span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* MISSION */}
-      <section className="bg-alt py-20">
-        <div className="mx-auto max-w-[1240px] px-6">
-          <div className="mono text-[12px] tracking-[0.12em]" style={{ color: "var(--color-violet)" }}>OUR MISSION</div>
-          <h2 className="display mt-3 max-w-[24ch] text-[clamp(26px,3.6vw,42px)] font-bold leading-[1.1] tracking-[-0.03em] text-app">
-            Skilled, qualified professionals — responsive to every learner&apos;s needs.
-          </h2>
-          <p className="mt-5 max-w-[60ch] text-[16px] leading-relaxed text-2">
-            We use highly skilled professionals with a wealth of operational experience. All our tutors are
-            qualified as trainers and assessors as well as being technically competent — and we constantly
-            review our courses, seeking client feedback to deliver flexible, innovative solutions.
-          </p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {missionPoints.map((m, i) => (
-              <div key={i} className="rounded-2xl border bd bg-card p-6">
-                <div className="mono text-[13px]" style={{ color: "var(--color-violet)" }}>0{i + 1}</div>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-2">{m}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="bg-app py-16">
-        <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-8 px-6 lg:grid-cols-4">
-          {[["29K+", "Students enrolled"], ["32K+", "Classes completed"], ["100%", "Satisfaction rate"], ["350+", "Top instructors"]].map(([n, l]) => (
-            <div key={l} className="text-center">
-              <div className="display text-[clamp(32px,4vw,52px)] font-bold tracking-[-0.03em]" style={{ color: "var(--color-violet)" }}>{n}</div>
-              <div className="mt-1 text-[14px] text-2">{l}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* WHY CHOOSE */}
-      <section className="bg-alt py-20">
-        <div className="mx-auto max-w-[1240px] px-6">
-          <div className="text-center">
-            <div className="mono text-[12px] tracking-[0.12em] text-3">WHY CHOOSE ZSS</div>
-            <h2 className="display mt-3 text-[clamp(26px,3.6vw,44px)] font-bold tracking-[-0.03em] text-app">
-              The beneficial side of Zenith Safety Solutions
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {whyChoose.map(([h, d], i) => (
-              <div key={h} className="rounded-[22px] border bd bg-card p-8">
-                <div className="grid h-12 w-12 place-items-center rounded-xl text-white" style={{ background: i === 0 ? "var(--color-sky)" : i === 1 ? "var(--color-violet)" : "var(--color-coral)" }}>
-                  {i === 0 ? "✓" : i === 1 ? "★" : "♾"}
-                </div>
-                <h3 className="display mt-5 text-[20px] font-bold text-app">{h}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-2">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* reuse testimonials + partners */}
-      <Testimonials />
+      <div className="bg-alt"><Testimonials /></div>
       <Clients />
-
-      {/* CTA */}
-      <section className="bg-app py-20 text-center">
-        <div className="mx-auto max-w-[1240px] px-6">
-          <h2 className="display mx-auto max-w-[20ch] text-[clamp(26px,4vw,46px)] font-bold tracking-[-0.03em] text-app">
-            Ready to start? Talk to us first.
-          </h2>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/login" className="rounded-full px-7 py-3.5 text-[15px] font-semibold text-white" style={{ background: "var(--color-coral)" }}>Get my career report</Link>
-            <Link href="/contact" className="rounded-full border bd bg-card px-7 py-3.5 text-[15px] font-medium text-app">Contact us</Link>
-          </div>
-        </div>
-      </section>
-
+      <Closing title="Come and see us" text="Visit the centre in Subramaniapuram, or message us first. Counselling is free." primary={["/contact", "Get directions"]} />
       <Footer />
     </main>
   );

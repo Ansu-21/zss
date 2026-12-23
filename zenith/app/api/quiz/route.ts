@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { forward } from "@/lib/forward";
 
 // Best-effort one-play-per-IP gate.
 // NOTE: this in-memory set resets on every deploy/restart and isn't shared
@@ -22,18 +23,10 @@ export async function POST(req: Request) {
     const ip = getIp(req);
     const body = await req.json();
 
-    // record the play + forward the lead (name, score, coupon) to your webhook
     played.add(ip);
+    const ok = await forward({ ...body, ip, source: "quiz", capturedAt: new Date().toISOString() });
 
-    const webhook = process.env.LEADS_WEBHOOK_URL;
-    const payload = { ...body, ip, source: "quiz", capturedAt: new Date().toISOString() };
-    if (webhook) {
-      fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => {});
-    } else {
-      console.log("QUIZ LEAD:", payload);
-    }
-
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok });
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }

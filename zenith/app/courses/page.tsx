@@ -1,24 +1,34 @@
-import CourseRow from "@/components/CourseRow";
-import { collections } from "@/data/courses";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import Closing from "@/components/Closing";
+import CourseBrowser from "@/components/CourseBrowser";
+import CourseList from "@/components/CourseList";
+import Footer from "@/components/Footer";
+import PageHead from "@/components/PageHead";
+import Sign from "@/components/Sign";
+import { courses } from "@/data/courses";
+import { fields } from "@/data/fields";
 
-export const metadata = {
-  title: "All Safety Courses — IOSH, OSHA, OTHM, ISO & Diplomas | Zenith Safety Solutions",
-  description: "Browse 40 safety and HSE courses in Trichy: IOSH, OSHA, OTHM, ISO Lead Auditor, fire, industrial, construction and electrical safety diplomas and certificates.",
+export const metadata: Metadata = {
+  title: "Safety Courses: IOSH, OSHA, ISO, Diplomas and Certificates",
+  description: `Compare ${courses.length} safety and HSE courses in Trichy and online: IOSH, OSHA 30, OTHM, ISO lead auditor, one-month diplomas and short certificates. Filter by field, level and mode.`,
+  alternates: { canonical: "/courses" },
 };
 
 export default function CoursesPage() {
   return (
-    <main className="mx-auto max-w-[1180px] px-6 pb-24 pt-12">
-      <div className="text-[13px] uppercase tracking-[0.1em] text-3">The course universe</div>
-      <h1 className="mt-3 max-w-[18ch] text-[clamp(32px,5vw,56px)] font-semibold tracking-[-0.04em]">
-        Forty ways in. One of them is yours.
-      </h1>
-      <p className="mt-5 max-w-[50ch] text-[18px] text-2">
-        Grouped by where they take you, not by catalogue codes. Open any one to see careers, salary, eligibility and our honest take.
-      </p>
-      <div className="mt-12">
-        {collections.map((row) => <CourseRow key={row.title} title={row.title} slugs={row.slugs} />)}
+    <main>
+      <PageHead
+        title={`${courses.length} safety courses`}
+        text="From a one-day certificate to a degree-level diploma. Open any course to see what it covers, who can join and where it leads."
+        aside={<div className="hidden grid-cols-3 gap-5 justify-self-end lg:grid">{fields.map((f) => <Sign key={f.id} sign={f.sign} size={104} />)}</div>}
+      />
+      <div className="wrap band !pt-12">
+        {/* The full list is the fallback, so it is in the page before any script runs. */}
+        <Suspense fallback={<div className="lg:ml-[326px]"><CourseList items={courses} /></div>}><CourseBrowser /></Suspense>
       </div>
+      <Closing title="Not sure which one?" text="Tell us what you have studied and where you want to work. Counselling is free." />
+      <Footer />
     </main>
   );
 }
