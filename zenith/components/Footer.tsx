@@ -3,7 +3,7 @@ import Logo from "./Logo";
 import { fields } from "@/data/fields";
 import { site, whatsapp } from "@/lib/site";
 
-const pages = [["/courses", "All courses"], ["/plan", "Fees and eligibility"], ["/industrial-training", "Training for companies"], ["/about", "About Zenith"], ["/gallery", "Gallery"], ["/quiz", "Safety quiz"], ["/contact", "Contact"]];
+const pages = [["/courses", "All courses"], ["/enrol", "Enrol"], ["/plan", "Fees and eligibility"], ["/login", "Get a career plan"], ["/industrial-training", "Training for companies"], ["/about", "About Zenith"], ["/gallery", "Gallery"], ["/quiz", "Safety quiz"], ["/contact", "Contact"]];
 
 export default function Footer() {
   return (

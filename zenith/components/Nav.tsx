@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { enrolHref } from "@/lib/site";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
@@ -47,7 +48,7 @@ export default function Nav() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/login" className="btn btn-blue hidden !min-h-[44px] !px-5 !pb-[9px] !pt-3 !text-[16px] sm:inline-flex">Get a career plan</Link>
+          {pathname !== "/enrol" && <Link href={enrolHref(pathname.match(/^\/courses\/([^/]+)/)?.[1])} className="btn btn-blue hidden lg:inline-flex">Enrol now</Link>}
           <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} className="grid h-11 w-11 place-items-center lg:hidden">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.500" strokeLinecap="round" aria-hidden="true"><path d={open ? "M18 6 6 18M6 6l12 12" : "M3 6h18M3 12h18M3 18h18"} /></svg>
           </button>
@@ -57,11 +58,11 @@ export default function Nav() {
       {open && (
         <div id="menu" className="fixed inset-x-0 bottom-0 top-[77px] overflow-y-auto bg-bg pb-28 lg:hidden">
           <nav aria-label="Mobile" className="wrap pt-3">
-            {[...links, ["/gallery", "Gallery"], ["/quiz", "Safety quiz"]].map(([href, label]) => (
+            {[...links, ["/gallery", "Gallery"], ["/login", "Get a career plan"], ["/quiz", "Safety quiz"]].map(([href, label]) => (
               <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={current(href)} className="block border-b border-line pb-3 pt-4 text-[22px] font-bold aria-[current=page]:text-accent">{label}</Link>
             ))}
             <div className="mt-7 grid gap-3">
-              <Link href="/login" onClick={() => setOpen(false)} className="btn btn-blue">Get a career plan</Link>
+              <Link href="/enrol" onClick={() => setOpen(false)} className="btn btn-blue">Enrol now</Link>
               <a href={whatsapp()} className="btn btn-line text-accent">WhatsApp {site.phoneLabel}</a>
             </div>
           </nav>

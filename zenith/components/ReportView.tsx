@@ -6,7 +6,7 @@ import Sign from "./Sign";
 import { getCourse } from "@/data/courses";
 import { signOf } from "@/data/fields";
 import { rawReport, type Report } from "@/lib/lead";
-import { whatsapp } from "@/lib/site";
+import { enrolHref, whatsapp } from "@/lib/site";
 
 const subscribe = () => () => {};
 
@@ -33,6 +33,7 @@ export default function ReportView() {
         <div className="wrap py-12 lg:py-16">
           <h1 className="h1 max-w-[18ch]">{r.name.trim().split(" ")[0]}, start with {picks[0]?.title}</h1>
           <p className="lead mt-5 text-white/90">Based on your education, experience and {r.gulfInterest ? "goal of working in the Gulf" : "the work you like"}. Take these in order, and stop whenever you have what you need.</p>
+          {picks[0] && <Link href={enrolHref(picks[0].slug)} className="btn btn-hi mt-7">Enrol in {picks[0].title}</Link>}
         </div>
       </section>
       <section className="band">
@@ -54,7 +55,7 @@ export default function ReportView() {
                 ? `An advisor will message ${r.whatsapp} to check that this plan fits you, and to give you fees and dates.`
                 : "Your details did not reach our team. Send the plan on WhatsApp and an advisor will reply there. The message is already written."}
             </p>
-            <a href={whatsapp(message)} className="btn btn-blue mt-5">{r.delivered ? "Message us now" : "Send my plan on WhatsApp"}</a>
+            <a href={whatsapp(message)} className="btn btn-line mt-5">{r.delivered ? "Message us now" : "Send my plan on WhatsApp"}</a>
           </div>
         </div>
       </section>

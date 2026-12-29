@@ -5,6 +5,7 @@ import { useState } from "react";
 import Sign from "./Sign";
 import { getCourse } from "@/data/courses";
 import { signOf } from "@/data/fields";
+import { enrolHref } from "@/lib/site";
 import { eduLevels, goals, recommend, type Edu, type Goal } from "@/lib/recommend";
 
 function Choice<T extends string>({ name, legend, options, value, set }: { name: string; legend: string; options: readonly T[]; value: T; set: (v: T) => void }) {
@@ -28,6 +29,7 @@ export default function CourseFinder() {
   const [edu, setEdu] = useState<Edu>("10th or 12th pass");
   const [goal, setGoal] = useState<Goal>("A job in the Gulf");
   const { verdict, slugs } = recommend(edu, goal);
+  const first = getCourse(slugs[0]);
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
@@ -35,6 +37,7 @@ export default function CourseFinder() {
         <Choice name="edu" legend="What have you completed?" options={eduLevels} value={edu} set={setEdu} />
         <Choice name="goal" legend="Where do you want to get to?" options={goals} value={goal} set={setGoal} />
         <p className="max-w-[48ch] text-soft" aria-live="polite">{verdict}</p>
+        {first && <Link href={enrolHref(first.slug)} className="btn btn-blue">Enrol in {first.title}</Link>}
       </div>
       <ol className="grid content-start gap-3">
         {slugs.map((slug) => {

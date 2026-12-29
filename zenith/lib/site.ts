@@ -15,7 +15,10 @@ export const site = {
 export const whatsapp = (text = "Hi Zenith, I have a question about your courses.") =>
   `https://wa.me/${site.phone.slice(1)}?text=${encodeURIComponent(text)}`;
 
-// Photos are served from the current live site. If this build replaces that
-// site, copy its /assets folder into /public and set this to "/assets/images".
-const IMAGES = "https://www.zss.co.in/assets/images";
-export const image = (path: string) => `${IMAGES}/${path}`;
+// The optional seat-booking step after enrolment. It stays hidden until both
+// variables are set, so the site never asks for money by accident.
+const upiId = process.env.NEXT_PUBLIC_UPI_ID?.trim();
+const fee = Number(process.env.NEXT_PUBLIC_BOOKING_FEE);
+export const booking = upiId && fee > 0 ? { upiId, fee } : null;
+
+export const enrolHref = (slug?: string) => (slug ? `/enrol?course=${slug}` : "/enrol");

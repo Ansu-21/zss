@@ -1,5 +1,4 @@
 // Real testimonials from the current Zenith site.
-// Add `photo` paths when available (e.g. "https://www.zss.co.in/assets/images/testimonial/testimonial-01.png").
 
 export type Testimonial = {
   name: string;
@@ -18,7 +17,6 @@ export const testimonials: Testimonial[] = [
     course: "IOSH · NEBOSH",
     role: "Safety Manager",
     location: "Oman",
-    photo: "https://www.zss.co.in/assets/images/testimonial/testimonial-01.png",
   },
   {
     name: "Karthikeyan",
@@ -27,7 +25,7 @@ export const testimonials: Testimonial[] = [
     course: "NEBOSH IGC",
     role: "Managing Director",
     location: "Avant Garde Safetech",
-    photo: "https://www.zss.co.in/assets/images/testimonial/testimonial-02.png",
+    photo: "/images/people/testimonial-02.png",
   },
   {
     name: "Baskar Ramanujam",
@@ -36,7 +34,7 @@ export const testimonials: Testimonial[] = [
     course: "Safety Training",
     role: "HSE Manager",
     location: "India",
-    photo: "https://www.zss.co.in/assets/images/testimonial/testimonial-03.png",
+    photo: "/images/people/testimonial-03.png",
   },
   {
     name: "R. Kingsley Charles",
@@ -45,6 +43,6 @@ export const testimonials: Testimonial[] = [
     course: "NEBOSH",
     role: "B.Tech., PG Dip.",
     location: "India",
-    photo: "https://www.zss.co.in/assets/images/testimonial/testimonial-04.png",
+    photo: "/images/people/testimonial-04.png",
   },
 ];

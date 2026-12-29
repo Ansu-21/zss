@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { saveReport, sendLead, validPhone } from "@/lib/lead";
+import { saveContact, saveReport, sendLead, validPhone } from "@/lib/lead";
 import { recommend, type Edu, eduLevels } from "@/lib/recommend";
 
 const steps = [
@@ -34,6 +34,7 @@ export default function CareerPlan() {
     if (!f.name.trim()) return setError("Please enter your name.");
     if (!validPhone(f.whatsapp)) return setError("Please enter a full phone number.");
     setBusy(true);
+    saveContact(f);
     const lead = {
       ...f,
       education: ans.education,

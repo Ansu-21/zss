@@ -1,20 +1,14 @@
-import Img from "./Img";
-import { image } from "@/lib/site";
+import Image from "next/image";
 
-const Wordmark = ({ light }: { light?: boolean }) => (
-  <span className={`block text-[22px] font-extrabold leading-[1.05] tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}>
-    Zenith<span className="block text-[13px] font-semibold tracking-normal opacity-80">Safety Solutions</span>
-  </span>
-);
+const White = ({ className = "" }) => <Image src="/images/logo/logo-white.png" alt="Zenith Safety Solutions" width={220} height={54} className={`h-[50px] w-auto ${className}`} />;
 
 // `light` is for blue bands, where the white logo is used in both themes.
 export default function Logo({ light = false }: { light?: boolean }) {
-  const white = <Img eager src={image("logo/logo-white.png")} alt="Zenith Safety Solutions" className="h-12 w-auto" fallback={<Wordmark light />} />;
-  if (light) return white;
+  if (light) return <White />;
   return (
     <>
-      <span className="dark:hidden"><Img eager src={image("logo/logo-dark.png")} alt="Zenith Safety Solutions" className="h-12 w-auto" fallback={<Wordmark />} /></span>
-      <span className="hidden dark:block">{white}</span>
+      <Image src="/images/logo/logo-dark.png" alt="Zenith Safety Solutions" width={214} height={50} className="h-[46px] w-auto dark:hidden" />
+      <White className="hidden dark:block" />
     </>
   );
 }

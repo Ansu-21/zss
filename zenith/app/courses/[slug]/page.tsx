@@ -6,7 +6,7 @@ import EnquiryForm from "@/components/EnquiryForm";
 import Footer from "@/components/Footer";
 import Sign from "@/components/Sign";
 import { signOf } from "@/data/fields";
-import { whatsapp } from "@/lib/site";
+import { enrolHref, whatsapp } from "@/lib/site";
 
 export function generateStaticParams() {
   return courses.map((c) => ({ slug: c.slug }));
@@ -88,8 +88,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <h1 className="h1 max-w-[17ch]">{c.title}</h1>
             <p className="lead mt-5 text-white/90">{c.short}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={whatsapp(ask)} className="btn btn-hi">Get fee and dates</a>
-              <a href="#enquire" className="btn btn-line">Ask a question</a>
+              <Link href={enrolHref(c.slug)} className="btn btn-hi">Enrol now</Link>
+              <a href={whatsapp(ask)} className="btn btn-line">Ask for the fee</a>
             </div>
           </div>
           <Sign sign={signOf(c)} size={320} className="hidden lg:block" />
@@ -133,8 +133,9 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 ? "A good choice if you are aiming for the Gulf. Check the job postings you want first, and talk to us about placement early."
                 : "A solid start for work in India. Add an international certificate when you are ready to look abroad."}
             </p>
-            <Link href="/plan" className="link mt-3 inline-block">Compare with other courses</Link>
+            <Link href="/plan#compare" className="link mt-3 inline-block">Compare with other courses</Link>
           </section>
+          <Link href={enrolHref(c.slug)} className="btn btn-blue w-full">Enrol in this course</Link>
         </aside>
       </div>
 

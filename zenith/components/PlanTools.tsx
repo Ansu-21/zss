@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import CourseFinder from "./CourseFinder";
 import { courses, getCourse, trackMeta, type Course } from "@/data/courses";
-import { whatsapp } from "@/lib/site";
+import { enrolHref, whatsapp } from "@/lib/site";
 
 const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 const terms = [3, 6, 9, 12];
@@ -77,6 +77,7 @@ export default function PlanTools() {
               </thead>
               <tbody>
                 {rows.map(([k, get]) => <tr key={k} className="border-t border-line align-top"><th scope="row" className="py-4 pr-4 text-[16px] font-semibold text-soft">{k}</th>{picked.map((c, i) => <td key={i} className="p-4">{get(c)}</td>)}</tr>)}
+                <tr className="border-t border-line"><td />{picked.map((c, i) => <td key={i} className="p-4"><Link href={enrolHref(c.slug)} className="btn btn-blue">Enrol</Link></td>)}</tr>
               </tbody>
             </table>
           </div>
