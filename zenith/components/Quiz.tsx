@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site, whatsapp } from "@/lib/site";
+import Link from "next/link";
+import { saveCoupon } from "@/lib/lead";
+import { enrolHref, site, whatsapp } from "@/lib/site";
 import Sign from "./Sign";
 
 type Q = { q: string; options: string[]; answer: number };
@@ -74,7 +76,7 @@ export default function Quiz() {
     setRot(target);
     setTimeout(() => {
       const c = makeCoupon(name);
-      setPrize(prizes[idx]); setCoupon(c); setSpinning(false); setStage("done");
+      setPrize(prizes[idx]); setCoupon(c); saveCoupon(c); setSpinning(false); setStage("done");
       fetch("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, score: score, prize: prizes[idx].label, coupon: c }) }).catch(() => {});
     }, 4200);
   };
@@ -151,7 +153,10 @@ export default function Quiz() {
           <h1 className="h2">You won: {prize.label}</h1>
           <p className="lead mt-4 text-soft">Show this coupon when you enrol.</p>
           <p className="my-8 w-fit rounded-xl border-[3px] border-dashed border-accent px-8 pb-4 pt-6 text-[clamp(26px,5vw,40px)] font-extrabold leading-none tracking-wide">{coupon}</p>
-          <a href={whatsapp(`Hi Zenith, I won "${prize.label}" in the safety quiz. My coupon is ${coupon} and my name is ${name}.`)} className="btn btn-blue">Claim on WhatsApp</a>
+          <div className="flex flex-wrap gap-3">
+          <Link href={enrolHref()} className="btn btn-blue">Enrol and use it</Link>
+          <a href={whatsapp(`Hi Zenith, I won "${prize.label}" in the safety quiz. My coupon is ${coupon} and my name is ${name}.`)} className="btn btn-line">Claim on WhatsApp</a>
+          </div>
         </>
       ) : (
         <>

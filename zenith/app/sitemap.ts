@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/industrial-training`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/gallery`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/enrol`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/login`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/quiz`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
   ];

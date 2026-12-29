@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { sendLead, validPhone } from "@/lib/lead";
+import { saveContact, sendLead, validPhone } from "@/lib/lead";
 import { whatsapp } from "@/lib/site";
 
 type Props = { source: string; course?: string; messageLabel?: string; button?: string };
@@ -22,6 +22,7 @@ export default function EnquiryForm({ source, course, messageLabel = "What would
       return;
     }
     setState("sending");
+    saveContact(f);
     setState((await sendLead({ ...f, interest: course ?? f.message, source })) ? "sent" : "failed");
   };
 

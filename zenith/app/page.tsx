@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
+import ResumeBar from "@/components/ResumeBar";
+import SpotHazards from "@/components/SpotHazards";
 import CourseFinder from "@/components/CourseFinder";
 import Testimonials from "@/components/Testimonials";
 import Clients from "@/components/Clients";
@@ -36,12 +38,20 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <ResumeBar />
 
-      <section className="band">
+      <section id="find" className="band">
         <div className="wrap">
           <h2 className="h2">Find where to start</h2>
           <p className="lead mb-10 mt-3 text-soft">Answer two questions and see three courses that fit.</p>
           <CourseFinder />
+        </div>
+      </section>
+
+      <section id="spot" className="on-blue band">
+        <div className="wrap">
+          <h2 className="h2 mb-8 max-w-[22ch]">Five things on this site could hurt someone. Can you spot them?</h2>
+          <SpotHazards />
         </div>
       </section>
 
@@ -51,14 +61,14 @@ export default function Home() {
             <h2 className="h2 max-w-[16ch]">Choose the hazard you want to control</h2>
             <Link href="/courses" className="link">All {courses.length} courses</Link>
           </div>
-          <ul className="mt-10 grid gap-x-10 border-line sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-2 gap-x-5 sm:gap-x-10 lg:mt-10 lg:grid-cols-3">
             {fields.map((f) => (
               <li key={f.id} className="border-t border-line">
-                <Link href={`/courses?field=${f.id}`} className="group flex h-full items-center gap-6 py-7">
-                  <Sign sign={f.sign} size={104} />
+                <Link href={`/courses?field=${f.id}`} className="group flex h-full flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-6 sm:py-7">
+                  <Sign sign={f.sign} size={104} className="max-sm:h-[72px] max-sm:w-[72px]" />
                   <span>
                     <span className="h3 block group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{f.name}</span>
-                    <span className="mt-1 block text-[16px] leading-snug text-soft">{f.line}</span>
+                    <span className="mt-1 block text-[16px] leading-snug text-soft max-sm:hidden">{f.line}</span>
                     <span className="mt-2 block text-[16px] font-bold text-accent">{countIn(f.id)} courses</span>
                   </span>
                 </Link>

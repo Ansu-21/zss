@@ -1,7 +1,6 @@
 import Link from "next/link";
 import SiteScene from "./SiteScene";
 import { courses } from "@/data/courses";
-import { whatsapp } from "@/lib/site";
 
 export default function Hero() {
   return (
@@ -13,8 +12,8 @@ export default function Hero() {
           That is the job of a safety officer. Learn it in Trichy or online, with {courses.length} courses from one-day certificates to IOSH, OSHA and ISO lead auditor.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/courses" className="btn btn-hi">See all courses</Link>
-          <a href={whatsapp("Hi Zenith, I'd like to book a free counselling session.")} className="btn btn-line">Book free counselling</a>
+          <a href="#find" className="btn btn-hi">Find my course</a>
+          <Link href="/courses" className="btn btn-line">See all courses</Link>
         </div>
       </div>
       <SiteScene id="tall" viewBox="770 210 640 600" top={210} className="relative -mt-4 block h-[92vw] max-h-[560px] w-full lg:hidden" />

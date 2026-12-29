@@ -34,6 +34,8 @@ export type Report = {
 
 const KEY = "zenith_report";
 const VIEWED = "zenith_viewed";
+const CONTACT = "zenith_contact";
+const COUPON = "zenith_coupon";
 
 const read = (key: string) => {
   try { return sessionStorage.getItem(key); } catch { return null; }
@@ -41,16 +43,29 @@ const read = (key: string) => {
 const write = (key: string, value: unknown) => {
   try { sessionStorage.setItem(key, JSON.stringify(value)); } catch {}
 };
+const parse = (key: string) => {
+  const raw = read(key);
+  return raw ? JSON.parse(raw) : null;
+};
+
+type Contact = { name: string; whatsapp: string };
+export const saveContact = (c: Contact) => write(CONTACT, { name: c.name, whatsapp: c.whatsapp });
+export const getContact = (): Contact | null => parse(CONTACT);
+export const saveCoupon = (code: string) => write(COUPON, code);
+export const getCoupon = (): string => parse(COUPON) ?? "";
 
 export const saveReport = (r: Report) => write(KEY, r);
 export const rawReport = () => read(KEY);
 
+// Kept between visits, on this device only, so a returning student can go
+// straight back to the course they were reading.
+export const rawViewed = () => {
+  try { return localStorage.getItem(VIEWED); } catch { return null; }
+};
 export function getViewed(): string[] {
-  const raw = read(VIEWED);
-  return raw ? JSON.parse(raw) : [];
+  try { return JSON.parse(rawViewed() ?? "[]"); } catch { return []; }
 }
-
 export function trackView(slug: string) {
-  const list = getViewed();
-  if (!list.includes(slug)) write(VIEWED, [...list, slug]);
+  const list = [slug, ...getViewed().filter((s) => s !== slug)].slice(0, 12);
+  try { localStorage.setItem(VIEWED, JSON.stringify(list)); } catch {}
 }
